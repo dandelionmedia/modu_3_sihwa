@@ -309,6 +309,17 @@ html{scroll-padding-top:84px}
 .kakao.big .kk-i{width:76px;height:76px}.kakao.big .kk-i .kic{width:44px;height:44px}
 @media(max-width:600px){.kk-b{grid-template-columns:1fr}.kk-h{align-items:flex-start}.kk-i{width:52px;height:52px;border-radius:16px}.kk-i .kic{width:30px;height:30px}}
 </style>
+<style>
+.totop{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;gap:0;width:68px;height:68px;padding:0;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(180deg,#fff6 0,#fff0 50%),linear-gradient(#ffe7a8,#f1b947);color:#2b1d07;font:900 15px/1 "Noto Sans KR",sans-serif;box-shadow:0 6px 0 #8a5d14,0 12px 22px #00000080,inset 0 2px 0 #fffbe8;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility .3s}
+.totop.show{opacity:1;visibility:visible;transform:none}
+.totop:active{transform:translateY(5px);box-shadow:0 1px 0 #8a5d14,0 4px 10px #00000080}
+.totop svg{width:22px;height:22px;margin-bottom:-6px}
+.totop.lit{animation:litt .9s ease-out}
+@keyframes litt{35%{box-shadow:0 6px 0 #8a5d14,0 0 28px 10px #ffe39acc}}
+@media(max-width:1099px){.totop{width:54px;height:54px;font-size:13px}.totop svg{width:18px;height:18px;margin-bottom:-5px}}
+@media(max-width:600px){.totop{width:48px;height:48px;font-size:12px;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.totop svg{width:16px;height:16px;margin-bottom:-4px}}
+</style>
+<button class="totop" id="totop" type="button" aria-label="페이지 맨 위로 이동"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>맨위</button>
 <nav class="topbar" id="topbar" aria-label="진행 상황">
   <a href="#step1" id="tp1"><b>1</b><span>시 쓰기</span><em id="tc1">0/6</em></a>
   <a href="#step2" id="tp2"><b>2</b><span>시화 꾸미기</span><em id="tc2">0/9</em></a>
@@ -324,7 +335,7 @@ html{scroll-padding-top:84px}
 .wall{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(26px,3.2vw,48px);padding:120px 0 30px;align-items:start}
 .art{position:relative;margin:0;display:grid;justify-items:center;gap:22px}
 .art::before{content:"";position:absolute;left:50%;top:-130px;width:150%;height:calc(100% + 170px);transform:translateX(-50%);background:radial-gradient(48% 70% at 50% 0%,#fff1c455 0%,#ffe3a01f 45%,transparent 75%);pointer-events:none;transition:opacity .4s;opacity:.85}
-.art::after{content:"";position:absolute;left:50%;top:-128px;width:34px;height:14px;margin-left:-17px;border-radius:0 0 18px 18px;background:linear-gradient(#3b2f5a,#1d1533);box-shadow:0 6px 18px #ffe3a0aa}
+.art::after{content:"";position:absolute;left:50%;top:-112px;width:34px;height:14px;margin-left:-17px;border-radius:0 0 18px 18px;background:linear-gradient(#3b2f5a,#1d1533);box-shadow:0 6px 18px #ffe3a0aa}
 .art:hover::before{opacity:1}
 .frm{position:relative;display:block;width:100%;padding:clamp(9px,1vw,14px);border:0;border-radius:4px;cursor:zoom-in;background:linear-gradient(135deg,#f6dc95 0%,#a77a2c 22%,#e9c46e 45%,#8a6020 70%,#f3d58a 100%);box-shadow:0 34px 46px #000000b0,0 0 0 1px #00000066,inset 0 0 0 2px #fff3c860;transition:transform .35s,box-shadow .35s}
 .frm:hover,.frm:focus-visible{transform:translateY(-6px) scale(1.015);box-shadow:0 44px 60px #000000c0,0 0 40px #ffd98a44,inset 0 0 0 2px #fff3c860}
@@ -337,7 +348,7 @@ html{scroll-padding-top:84px}
 .gnav{display:none}
 .gcta{position:relative;z-index:1;text-align:center;margin-top:26px}
 .gcta p{margin:0 0 20px;color:var(--soft);font-size:clamp(19px,2.4vw,22px)}
-@media(max-width:1099px) and (min-width:701px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:110px 48px;padding-inline:4vw}}
+@media(max-width:1099px) and (min-width:701px){.wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:170px 48px;padding-inline:4vw}.art::before{top:-112px;height:calc(100% + 140px)}}
 @media(max-width:700px){.wall{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:26px;padding:120px 11vw 26px;margin-inline:calc(-1*max(5vw,16px));scrollbar-width:none}.wall::-webkit-scrollbar{display:none}
 .art{flex:0 0 78vw;scroll-snap-align:center}.gnav{display:flex;justify-content:center;gap:14px;position:relative;z-index:1}.gnav .btn{min-height:56px;font-size:19px;padding:10px 22px}}
 dialog.lb{width:min(96vw,760px);max-height:96vh;padding:0;border:0;border-radius:14px;background:#120c22;color:var(--ink);box-shadow:0 30px 80px #000}
@@ -783,6 +794,8 @@ const wall=$('#wall');let wi=0;
 function wGo(d){wi=Math.max(0,Math.min(arts.length-1,wi+d));arts[wi].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})}
 wall.addEventListener('scroll',()=>{const c=wall.scrollLeft+wall.clientWidth/2;let best=0,bd=1e9;arts.forEach((a,i)=>{const m=a.offsetLeft+a.offsetWidth/2,d=Math.abs(m-c);if(d<bd){bd=d;best=i}});wi=best},{passive:true});
 $('#gprev').addEventListener('click',e=>{shine(e.currentTarget);wGo(-1)});$('#gnext').addEventListener('click',e=>{shine(e.currentTarget);wGo(1)});
+const tt=$('#totop');addEventListener('scroll',()=>tt.classList.toggle('show',scrollY>500),{passive:true});
+tt.addEventListener('click',()=>{tt.classList.remove('lit');void tt.offsetWidth;tt.classList.add('lit');scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
 document.querySelectorAll('.kakao').forEach(k=>k.querySelectorAll('.kbtn').forEach(a=>a.addEventListener('click',async e=>{
   shine(a);const m=k.querySelector('.kk-m');
   if(k.dataset.copy!=='poem'){m.textContent='톡방이 열려요. ＋ → 앨범에서 내 시화 그림을 골라 보내요!';return}
