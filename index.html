@@ -364,6 +364,9 @@ const P2=[
   {k:'가운데',d:'그림이 시를 감싸요',p:'종이 가운데는 밝고 깨끗한 여백, 그림이 가장자리를 둥글게 감싸는 구도'},
   {k:'그림 위쪽',d:'위는 시, 아래는 그림',p:'종이 위쪽 1/3은 밝고 깨끗한 여백, 아래쪽 2/3는 그림'},
   {k:'왼쪽 옆',d:'옆에 세로로 길게',p:'종이 왼쪽 절반은 밝고 깨끗한 여백, 오른쪽에 그림'}]},
+ {id:'school',q:'학교 이름은 어떻게 넣을까요?',h:'시화 아래쪽에 우리 학교 이름이 꼭 들어가요.',opts:[
+  {k:'모두사랑장애인야간학교',d:'학교 이름 전체',p:'모두사랑장애인야간학교'},
+  {k:'모두사랑야간학교',d:'짧고 간단하게',p:'모두사랑야간학교'}]},
  {id:'font',q:'글씨는 어떤 느낌일까요?',h:'그림 속에 들어갈 내 시의 글씨 모양이에요.',opts:[
   {k:'붓글씨 손글씨',p:'정성스러운 붓글씨 느낌의 한글 손글씨'},
   {k:'단정한 명조체',p:'단정하고 고급스러운 명조체 한글'},
@@ -487,12 +490,14 @@ function buildPrompt(poem){
 ${poem}`;
   p+=`
 
+[학교 이름 — 반드시 넣기] 시화 맨 아래쪽 가운데에 「${two('school').p}」라는 한글 글자를 꼭 넣어 주세요. 시인 이름보다 조금 작고 단정한 글씨로, 띄어쓰기 없이 한 글자도 틀리거나 빠지지 않게 정확히 써 주세요.
+
 [주의] 사람은 따뜻하고 존중받는 모습으로 자연스럽게 그리고, 손과 얼굴이 어색하지 않게 해 주세요.`;
   return p;
 }
-function pretty(t){const i=t.indexOf('\n[시]\n'),j=t.indexOf('\n\n[주의]');
+function pretty(t){const i=t.indexOf('\n[시]\n'),j=t.indexOf('\n\n[',i+5);
   let h=i>0&&j>i?esc(t.slice(0,i+1))+'<span class="k">[시]</span><span class="pm">'+esc(t.slice(i+5,j)).replace(/\n/g,'<br>')+'</span>'+esc(t.slice(j)):esc(t);
-  return h.replace(/\[([^\]\n]{1,10})\]/g,'<span class="k">[$1]</span>')}
+  return h.replace(/\[([^\]\n]{1,16})\]/g,'<span class="k">[$1]</span>')}
 function getPoem(){let v=paste.value.trim();if(!v){v=poemTa.value.trim();if(v){paste.value=v;pasteState()}}return v}
 function showPrompt(auto){const v=getPoem();if(!v||missing(P2,S2).length)return false;
   const t=buildPrompt(v),was=!$('#pbox').hidden,same=$('#ptext').dataset.raw===t;
