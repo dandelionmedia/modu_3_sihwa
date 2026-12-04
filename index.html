@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오늘 밤, 나는 시인</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 따뜻하고 품격 있는 밤의 낭독회 — 학습자를 시인으로 대접한다
+   IDEA: 불 켜진 야간학교 교실에서 펼쳐 놓은 한 권의 시집과 원고지
+   PICTURE: 별이 뜬 밤, 창마다 불이 켜진 학교와 금빛 펜 자국
+   COLOUR and TYPE: 깊은 밤보라 바탕, 등불빛 금색, 장미빛 버튼, 상아색 원고지 / Gowun Batang + Gowun Dodum
+   LAYOUT: 크고 쉬운 한 줄 흐름 — 1단계 시 쓰기, 2단계 시화 프롬프트, 3단계 제미나이 */
+:root{color-scheme:dark;--bg:#160f27;--bg2:#1f1638;--card:#271c45;--line:#3d2f66;--ink:#f6efe1;--soft:#cbbfe0;--gold:#ffd98a;--gold2:#e9b44c;--rose:#ff8a7a;--rose2:#d9584a;--paper:#fbf5e6;--pink:#2b2238}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:"Gowun Batang",serif;margin:0;text-wrap:balance;line-height:1.15}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 70% 10%,#3a2766 0%,#1f1638 45%,var(--bg) 100%);padding-bottom:0}
+.hero .wrap{display:grid;gap:12px;text-align:center;position:relative;z-index:2}
+.school{display:inline-block;margin:0 auto;padding:8px 18px;border:1px solid var(--line);border-radius:99px;color:var(--gold);font-size:17px;background:#ffffff0d}
+.hero h1{font-size:clamp(38px,7vw,64px);color:var(--ink);font-weight:700}
+.hero h1 span{display:block;font-size:.5em;color:var(--soft);font-weight:400;margin-bottom:10px}
+.hero p{margin:0 auto;max-width:34em;color:var(--soft);font-size:clamp(17px,2.2vw,20px)}
+.scene{display:block;width:100%;height:auto;max-height:340px;margin-top:6px}
+.tw{animation:tw 3.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
+.win{animation:glowwin 4s ease-in-out infinite}
+@keyframes glowwin{50%{opacity:.75}}
+.steps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
+.steps a{flex:1 1 200px;max-width:300px;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:19px}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2b1d07;font-family:"Gowun Batang",serif;font-size:20px;flex:none}
+</style>
+<header class="band hero">
+  <div class="wrap">
+    <div class="school">대전 모두사랑장애인야간학교 · AI 디지털교육 3차시</div>
+    <h1><span>모두사랑 시화 교실</span>오늘 밤, 나는 시인입니다</h1>
+    <p>마음에 드는 말을 고르기만 하면 나만의 시가 태어나요. 그 시로 A4 크기의 멋진 시화를 그려 봐요.</p>
+    <nav class="steps" aria-label="단계 바로가기">
+      <a href="#step1"><b>1</b>시 쓰기</a>
+      <a href="#step2"><b>2</b>시화 꾸미기</a>
+      <a href="#step3"><b>3</b>제미나이로 그리기</a>
+    </nav>
+  </div>
+  <svg class="scene" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <radialGradient id="moon" cx=".4" cy=".4"><stop offset="0" stop-color="#fff7dc"/><stop offset="1" stop-color="#f2d48a"/></radialGradient>
+      <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2c63"/><stop offset="1" stop-color="#21183d"/></linearGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+      <g id="st"><path d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" fill="#ffe9b0"/></g>
+    </defs>
+    <circle cx="960" cy="70" r="90" fill="url(#halo)"/>
+    <circle cx="960" cy="70" r="38" fill="url(#moon)"/>
+    <circle cx="975" cy="62" r="34" fill="#2a1f4a" opacity=".55"/>
+    <g class="tw"><use href="#st" x="120" y="60"/><use href="#st" x="330" y="30"/><use href="#st" x="780" y="40"/><use href="#st" x="1110" y="120"/></g>
+    <g class="tw" style="animation-delay:1.4s"><use href="#st" x="220" y="130"/><use href="#st" x="560" y="24"/><use href="#st" x="860" y="140"/><use href="#st" x="60" y="170"/></g>
+    <path d="M140 210 C 320 120, 470 230, 620 150 S 880 110, 1060 170" fill="none" stroke="#ffd98a" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>
+    <path d="M0 300 Q 300 250 600 280 T 1200 270 V340 H0Z" fill="#241a42"/>
+    <ellipse cx="600" cy="322" rx="330" ry="14" fill="#0e0919" opacity=".6"/>
+    <rect x="370" y="170" width="460" height="150" rx="6" fill="url(#bld)"/>
+    <path d="M350 176 L600 98 L850 176Z" fill="#4a3878"/>
+    <path d="M600 98 L850 176 H820 L600 108Z" fill="#5c4890"/>
+    <rect x="575" y="120" width="50" height="40" rx="20" fill="#ffd98a" class="win"/>
+    <path d="M585 140 h30 M600 126 v28" stroke="#c99a3c" stroke-width="3"/>
+    <g fill="#ffd98a" class="win">
+      <rect x="400" y="196" width="60" height="44" rx="4"/><rect x="490" y="196" width="60" height="44" rx="4"/>
+      <rect x="650" y="196" width="60" height="44" rx="4"/><rect x="740" y="196" width="60" height="44" rx="4"/>
+      <rect x="400" y="258" width="60" height="44" rx="4"/><rect x="740" y="258" width="60" height="44" rx="4"/>
+    </g>
+    <g fill="#c88f3a" opacity=".55"><rect x="400" y="230" width="60" height="10"/><rect x="490" y="230" width="60" height="10"/><rect x="650" y="230" width="60" height="10"/><rect x="740" y="230" width="60" height="10"/></g>
+    <rect x="566" y="250" width="68" height="70" rx="34" fill="#ffcf73"/>
+    <path d="M566 320 L540 340 H660 L634 320Z" fill="#ffd98a" opacity=".25"/>
+    <rect x="490" y="258" width="60" height="44" rx="4" fill="#ffd98a" opacity=".85"/>
+    <rect x="650" y="258" width="60" height="44" rx="4" fill="#ffd98a" opacity=".85"/>
+    <g transform="translate(1040 210) rotate(-28)">
+      <path d="M0 0 C 18 -60, 60 -100, 96 -110 C 80 -70, 50 -20, 8 6Z" fill="#f6efe1"/>
+      <path d="M0 0 C 30 -40, 60 -75, 96 -110" stroke="#c9b9e6" stroke-width="2" fill="none"/>
+      <path d="M0 0 l-8 22 l14-16Z" fill="#ffd98a"/>
+    </g>
+  </svg>
+</header>
+
+<style>
+.stage{background:var(--bg)}
+.stage.alt{background:var(--bg2)}
+.head{display:grid;gap:8px;margin-bottom:26px}
+.tag{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:19px}
+.tag b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#2b1d07;font-family:"Gowun Batang",serif;font-size:22px}
+.head h2{font-size:clamp(32px,5vw,46px)}
+.head p{margin:0;color:var(--soft);font-size:clamp(18px,2.3vw,21px);max-width:38em}
+.q{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:clamp(18px,3vw,30px);margin:0 0 18px;transition:border-color .3s, box-shadow .3s}
+.q.done{border-color:#8f7a3e}
+.q.miss{border-color:var(--rose);box-shadow:0 0 0 4px #ff8a7a40}
+.q legend{display:contents}
+.qt{display:flex;align-items:flex-start;gap:12px;font-family:"Gowun Batang",serif;font-size:clamp(23px,3.4vw,30px);font-weight:700;color:var(--ink);line-height:1.3}
+.qn{flex:none;display:grid;place-items:center;min-width:46px;height:46px;padding:0 6px;border-radius:14px;background:#ffffff14;color:var(--gold);font-size:22px}
+.qok{margin-left:auto;flex:none;font-size:17px;font-family:"Gowun Dodum",sans-serif;font-weight:400;color:var(--soft);padding-top:8px}
+.q.done .qok{color:var(--gold)}
+.qh{margin:6px 0 16px 58px;color:var(--soft);font-size:18px}
+.chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
+.chip{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:76px;padding:14px 16px 14px 50px;border-radius:18px;border:2px solid #4f4080;background:linear-gradient(#33275a,#2a2049);color:var(--ink);font:inherit;font-size:clamp(21px,2.6vw,23px);line-height:1.3;cursor:pointer;box-shadow:0 5px 0 #140d26;transition:transform .12s, box-shadow .12s, background .2s}
+.chip small{font-size:16px;color:var(--soft)}
+.chip::before{content:"";position:absolute;left:16px;top:19px;width:22px;height:22px;border-radius:50%;border:2px solid #8a7bb8}
+.chip:active{transform:translateY(4px);box-shadow:0 1px 0 #140d26}
+.chip[aria-pressed=true]{background:linear-gradient(#fff0c6,#ffd98a);border-color:#fff3d0;color:#2b1d07;box-shadow:0 5px 0 #a87a26,0 0 22px #ffd98a66}
+.chip[aria-pressed=true] small{color:#5b4512}
+.chip[aria-pressed=true]::before{border-color:#7a5512;background:#7a5512 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3.5 3.5L15 7' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.fld{display:grid;gap:8px;font-size:20px}
+.fld input,.ta{width:100%;font:inherit;font-size:21px;padding:14px 16px;border-radius:14px;border:2px solid #4f4080;background:#1a1330;color:var(--ink)}
+.twin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.opt{color:var(--soft);font-size:16px}
+</style>
+<main>
+<section class="band stage" id="step1">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><b>1</b>1단계 · 시 쓰기</span>
+      <h2>골라 주세요, 시가 태어납니다</h2>
+      <p>질문마다 마음에 드는 것을 눌러 주세요. 모두 고르면 맨 아래 <b style="color:var(--gold)">「나의 시 만들기」</b> 버튼이 기다리고 있어요.</p>
+    </div>
+    <div id="p1"></div>
+    <fieldset class="q" id="q-name">
+      <legend><span class="qt"><span class="qn">✎</span>시의 제목과 시인 이름 <span class="qok opt">쓰지 않아도 괜찮아요</span></span></legend>
+      <p class="qh">비워 두면 멋진 제목을 대신 지어 드려요.</p>
+      <div class="twin">
+        <label class="fld">시 제목<input id="title" maxlength="30" placeholder="예) 밤에 피는 꽃" autocomplete="off"></label>
+        <label class="fld">시인 이름<input id="poet" maxlength="20" placeholder="예) 김모두" autocomplete="off"></label>
+      </div>
+    </fieldset>
+  </div>
+</section>
+
+<style>
+.btn{--c1:var(--rose);--c2:var(--rose2);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:16px 34px;border:0;border-radius:22px;background:linear-gradient(180deg,#fff6 0,#fff0 46%),linear-gradient(var(--c1),var(--c2));color:#2a0d08;font:700 clamp(22px,3vw,27px)/1.2 "Gowun Batang",serif;text-decoration:none;cursor:pointer;box-shadow:0 9px 0 #7e2a22,0 16px 26px #00000066,inset 0 2px 0 #ffffffa0;transition:transform .1s, box-shadow .1s, filter .2s;text-align:center}
+.btn:hover{filter:brightness(1.07)}
+.btn:active{transform:translateY(7px);box-shadow:0 2px 0 #7e2a22,0 4px 10px #00000066,inset 0 2px 0 #ffffffa0}
+.btn.gold{--c1:#ffe7a8;--c2:#f1b947;box-shadow:0 9px 0 #8a5d14,0 16px 26px #00000066,inset 0 2px 0 #fffbe8}
+.btn.gold:active{box-shadow:0 2px 0 #8a5d14,0 4px 10px #00000066,inset 0 2px 0 #fffbe8}
+.btn.sub{--c1:#cfc3ee;--c2:#9d8bd3;font-size:20px;min-height:60px;padding:12px 24px;box-shadow:0 7px 0 #4b3c80,0 12px 20px #00000055,inset 0 2px 0 #fff8}
+.btn.sub:active{box-shadow:0 2px 0 #4b3c80}
+.btn.lit{animation:lit .95s ease-out}
+@keyframes lit{0%{box-shadow:0 2px 0 #7e2a22,0 0 0 0 #ffe39a,0 0 0 0 #fff}35%{box-shadow:0 9px 0 #7e2a22,0 0 34px 12px #ffe39acc,0 0 80px 30px #ff9d7a77}100%{box-shadow:0 9px 0 #7e2a22,0 0 0 0 #ffe39a00,0 0 0 0 #fff0}}
+.btn .ic{width:28px;height:28px;flex:none}
+.bar{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:center;margin:28px 0 8px}
+.msg{min-height:30px;text-align:center;font-size:20px;color:var(--gold);margin:12px 0 0}
+.msg.warn{color:var(--rose)}
+.prog{display:flex;justify-content:center;gap:8px;margin-top:6px}
+.prog i{width:16px;height:16px;border-radius:50%;background:#4a3c75}
+.prog i.on{background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.paper{position:relative;margin:30px auto 0;max-width:720px;background:var(--paper);color:var(--pink);border-radius:8px;padding:clamp(26px,5vw,52px);box-shadow:0 30px 60px #00000080,0 0 0 1px #e8dcc0 inset;background-image:repeating-linear-gradient(transparent 0 47px,#e5d6b3 47px 48px);background-position:0 30px}
+.paper::before{content:"";position:absolute;inset:12px;border:1px solid #d9c49088;border-radius:4px;pointer-events:none}
+.paper[hidden]{display:none}
+.plabel{font-size:17px;color:#8a6b2c;margin:0 0 6px;text-align:center}
+.poemta{display:block;width:100%;min-height:300px;resize:vertical;border:0;background:transparent;color:#2b2238;font:400 clamp(21px,3vw,25px)/48px "Gowun Batang",serif;padding:0;text-align:center;overflow:hidden}
+.poemta:focus-visible{outline:2px dashed #c9a24f;outline-offset:6px}
+.ptip{text-align:center;color:#7a6a55;font-size:16px;margin:8px 0 0}
+</style>
+<section class="band stage" style="padding-top:0">
+  <div class="wrap">
+    <div class="bar">
+      <button class="btn" id="make1" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>나의 시 만들기</button>
+    </div>
+    <div class="prog" id="prog1" aria-hidden="true"></div>
+    <p class="msg" id="msg1" role="status" aria-live="polite"></p>
+    <div class="paper" id="paper1" hidden>
+      <p class="plabel">모두사랑 시인의 원고지 · 글자를 눌러서 직접 고칠 수도 있어요</p>
+      <textarea class="poemta" id="poem" spellcheck="false" aria-label="내가 만든 시"></textarea>
+      <div class="bar">
+        <button class="btn gold" id="copy1" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>내가 만든 시 복사하기</button>
+        <button class="btn sub" id="again1" type="button">같은 선택으로 다시 쓰기</button>
+      </div>
+      <p class="ptip" id="msgc1" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="band stage alt" id="step2">
+  <div class="wrap">
+    <div class="head">
+      <span class="tag"><b>2</b>2단계 · 시화 꾸미기</span>
+      <h2>나의 시에 그림 옷을 입혀요</h2>
+      <p>1단계에서 복사한 시를 아래 칸에 붙여넣기 해 주세요. 그다음 그림의 모습을 하나씩 골라요.</p>
+    </div>
+    <fieldset class="q" id="q-paste">
+      <legend><span class="qt"><span class="qn">✎</span>내 시 붙여넣기<span class="qok" id="pasteok">아직 비어 있어요</span></span></legend>
+      <p class="qh">칸을 꾹 누르거나 오른쪽 클릭 → <b>붙여넣기</b>. 어려우면 아래 노란 버튼을 눌러도 돼요.</p>
+      <textarea class="ta" id="paste" rows="8" placeholder="여기에 1단계에서 만든 시를 붙여넣기 해 주세요" style="font-family:'Gowun Batang',serif;line-height:1.7"></textarea>
+      <div class="bar" style="margin-top:16px;justify-content:flex-start">
+        <button class="btn gold" id="bring" type="button" style="font-size:20px;min-height:60px;padding:12px 24px">1단계 시 바로 가져오기</button>
+      </div>
+    </fieldset>
+    <div id="p2"></div>
+  </div>
+</section>
+
+<style>
+.out{background:radial-gradient(90% 70% at 50% 0%,#33245c 0%,var(--bg) 70%)}
+.prompt{max-width:860px;margin:24px auto 0;background:#120c22;border:1px solid #5a4890;border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 0 40px #ffd98a22}
+.prompt[hidden],.gem[hidden]{display:none}
+.prompt h3{font-size:clamp(24px,3.4vw,30px);color:var(--gold);margin-bottom:12px}
+.prompt pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;margin:0;font:19px/1.75 "Gowun Dodum",sans-serif;color:var(--ink);max-height:440px;overflow:auto;padding:16px;background:#1b1433;border-radius:14px}
+.gem{max-width:860px;margin:30px auto 0;text-align:center;padding:clamp(20px,3vw,32px);border-radius:24px;border:2px solid var(--gold);background:linear-gradient(#2a1f4c,#1d1538);animation:rise .6s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.gem h3{font-size:clamp(26px,3.8vw,34px);margin-bottom:6px}
+.gem ol{text-align:left;display:grid;gap:10px;margin:18px auto 24px;padding:0;list-style:none;max-width:560px;counter-reset:g}
+.gem li{counter-increment:g;display:flex;gap:12px;align-items:flex-start;font-size:20px}
+.gem li::before{content:counter(g);flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#2b1d07;font-family:"Gowun Batang",serif}
+.btn.gemb{--c1:#a9c8ff;--c2:#5c86e8;color:#0b1a3d;box-shadow:0 9px 0 #26408a,0 16px 26px #00000066,inset 0 2px 0 #fff;font-size:clamp(23px,3.2vw,29px)}
+.btn.gemb:active{box-shadow:0 2px 0 #26408a}
+.note{max-width:860px;margin:26px auto 0;color:var(--soft);font-size:17px;text-align:center}
+footer{padding:28px 16px 40px;text-align:center;color:var(--soft);font-size:16px;border-top:1px solid var(--line);background:var(--bg)}
+footer b{color:var(--gold);font-weight:400}
+</style>
+<section class="band stage out" id="step3">
+  <div class="wrap">
+    <div class="head" style="text-align:center;justify-items:center">
+      <span class="tag"><b>3</b>3단계 · 시화 프롬프트 완성</span>
+      <h2>A4 시화 주문서가 완성돼요</h2>
+      <p>모두 골랐다면 아래 버튼을 눌러 주세요. 제미나이에게 보낼 그림 주문서(프롬프트)가 만들어져요.</p>
+    </div>
+    <div class="bar"><button class="btn" id="make2" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 15l3-3 2 2 3-4"/><circle cx="9.5" cy="8" r="1.4"/></svg>시화 프롬프트 만들기</button></div>
+    <div class="prog" id="prog2" aria-hidden="true"></div>
+    <p class="msg" id="msg2" role="status" aria-live="polite"></p>
+    <div class="prompt" id="pbox" hidden>
+      <h3>나의 시화 이미지 생성 프롬프트</h3>
+      <pre id="ptext"></pre>
+      <div class="bar"><button class="btn gold" id="copy2" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>시화 프롬프트 복사하기</button></div>
+      <p class="msg" id="msgc2" role="status" aria-live="polite"></p>
+    </div>
+    <div class="gem" id="gem" hidden>
+      <h3>이제 제미나이에서 그려요</h3>
+      <p style="margin:0;color:var(--soft);font-size:19px">프롬프트가 복사되었어요. 아래 순서대로 해 보세요.</p>
+      <ol>
+        <li>파란 버튼을 눌러 구글 제미나이를 열어요.</li>
+        <li>입력 칸 옆 도구에서 <b>「이미지 만들기」</b>를 골라요.</li>
+        <li>입력 칸을 꾹 눌러 <b>붙여넣기</b> 하고 보내기를 눌러요.</li>
+        <li>그림이 나오면 저장하고, 친구들과 함께 감상해요.</li>
+      </ol>
+      <a class="btn gemb" id="gemb" href="https://gemini.google.com/app" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z" fill="currentColor"/></svg>구글 제미나이 열기</a>
+    </div>
+    <p class="note">한글 글씨가 조금 틀리게 나오면 제미나이에게 “시 글자를 정확하게 고쳐 줘”라고 말해 보세요. 글씨 없는 그림만 완성해도 훌륭한 작품이에요.</p>
+  </div>
+</section>
+</main>
+<footer>대전 모두사랑장애인야간학교 AI 디지털교육 3차시 · 시화 만들기 실습 &nbsp;|&nbsp; <b>AI콘텐츠마케팅연구소 유쌤클래스</b> 김유성 강사</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ---------- 1단계: 시 재료 ---------- */
+const P1=[
+ {id:'theme',q:'무엇에 대한 시를 쓸까요?',h:'모두사랑장애인야간학교에서 느낀 것 하나를 골라요.',opts:[
+  {k:'배움의 기쁨',d:'새로 알게 되는 즐거움',t:['밤에 피는 배움','나의 첫 글자','배움의 등불'],l:['밤이 깊어도 우리 교실은 환하게 깨어 있습니다','어제 몰랐던 글자를 오늘은 내 손으로 씁니다','배움은 늦게 와도 반갑게 문을 두드립니다','한 줄씩 읽을 때마다 내 세상이 넓어집니다']},
+  {k:'친구와 우정',d:'함께 공부하는 친구',t:['옆자리 친구','함께 걷는 길','우리라는 이름'],l:['옆자리 친구의 웃음이 나를 먼저 반겨 줍니다','천천히 가도 괜찮다고 친구가 손을 내밀어 줍니다','함께 앉은 책상 위에 이야기꽃이 피어납니다','우리는 서로의 걸음을 기다려 주는 친구입니다']},
+  {k:'선생님께 감사',d:'고마운 선생님',t:['고마운 목소리','선생님의 등불','다정한 칭찬'],l:['선생님의 다정한 목소리가 길을 밝혀 줍니다','몇 번을 물어도 선생님은 웃으며 다시 알려 줍니다','선생님이 건넨 칭찬 한마디가 오래도록 남습니다','그 따뜻한 마음 덕분에 오늘도 교실에 옵니다']},
+  {k:'나의 꿈',d:'이루고 싶은 것',t:['자라나는 꿈','나의 내일','꿈을 쓰는 밤'],l:['내 마음속 작은 꿈이 조금씩 자라납니다','늦었다고 생각한 날에도 꿈은 나를 기다렸습니다','오늘 배운 한 걸음이 내일의 나를 데려갑니다','나는 이제 내 꿈을 소리 내어 말할 수 있습니다']},
+  {k:'모두 함께 사랑',d:'모두사랑이라는 이름',t:['모두사랑','함께라는 꽃','사랑을 배우는 학교'],l:['모두사랑, 이름처럼 우리는 서로를 아낍니다','다르게 걸어도 우리는 같은 곳을 바라봅니다','누구도 혼자 두지 않는 따뜻한 학교입니다','사랑은 여기서 배우고 여기서 나누어집니다']},
+  {k:'밤의 교실 풍경',d:'불 켜진 우리 교실',t:['불 켜진 교실','밤의 교실','달빛 수업'],l:['해가 지면 우리 교실에 불이 켜집니다','창문 너머 달님도 우리 수업을 엿봅니다','연필 소리, 웃음소리가 밤공기를 채웁니다','불 켜진 교실 하나가 내 마음의 등대입니다']}]},
+ {id:'mood',q:'시의 기분은 어떤가요?',h:'읽을 때 느껴졌으면 하는 마음을 골라요.',opts:[
+  {k:'따뜻한',d:'포근하고 다정하게',l:['내 마음이 난로처럼 따뜻해집니다','포근한 이불 같은 시간이 흐릅니다']},
+  {k:'희망찬',d:'밝은 내일을 꿈꾸며',l:['내일은 오늘보다 더 밝을 거예요','작은 씨앗이 큰 나무가 될 거예요']},
+  {k:'행복한',d:'웃음이 나는',l:['입가에 미소가 저절로 번집니다','행복은 바로 지금, 여기에 있습니다']},
+  {k:'감사한',d:'고마운 마음 가득',l:['모든 순간이 고맙고 또 고맙습니다','고마운 마음이 별처럼 쌓여 갑니다']},
+  {k:'설레는',d:'두근두근 기대되는',l:['가슴이 두근두근 노래를 부릅니다','새로운 하루가 선물처럼 다가옵니다']},
+  {k:'잔잔한',d:'조용하고 평화롭게',l:['고요한 마음에 작은 물결이 일어납니다','천천히, 아주 천천히 하루가 저뭅니다']}]},
+ {id:'scene',q:'어떤 장면에서 시가 시작될까요?',h:'시의 첫 줄에 펼쳐질 계절이나 하늘을 골라요.',opts:[
+  {k:'봄꽃 피는 날',l:['봄바람이 교실 창문을 살며시 엽니다','노란 개나리가 우리를 보고 웃습니다']},
+  {k:'여름 햇살',l:['여름 햇살이 운동장 가득 쏟아집니다','초록 나뭇잎이 반짝반짝 손을 흔듭니다']},
+  {k:'가을 단풍',l:['빨갛고 노란 단풍잎이 길 위에 내려앉습니다','가을 하늘은 높고 마음은 넉넉합니다']},
+  {k:'겨울 첫눈',l:['하얀 눈이 소복소복 학교 길을 덮습니다','차가운 바람 속에도 교실은 따뜻합니다']},
+  {k:'별이 뜬 밤하늘',l:['까만 밤하늘에 별들이 하나둘 켜집니다','별빛이 우리 교실 창가에 머뭅니다']},
+  {k:'노을 지는 저녁',l:['붉은 노을이 학교 지붕을 물들입니다','하루를 마친 하늘이 우리를 배웅합니다']}]},
+ {id:'word',q:'시에 넣고 싶은 단어는?',h:'좋아하는 단어를 3개까지 고를 수 있어요.',multi:3,opts:[
+  {k:'별',l:'반짝이는 별 하나를 마음에 품어 봅니다'},{k:'꽃',l:'내 이름 위에도 예쁜 꽃이 피어납니다'},
+  {k:'햇살',l:'따스한 햇살이 어깨를 토닥여 줍니다'},{k:'연필',l:'꾹꾹 눌러 쓴 연필 글씨가 자랑스럽습니다'},
+  {k:'웃음',l:'우리의 웃음소리가 노래처럼 울립니다'},{k:'손잡기',l:'서로 맞잡은 손에 용기가 모입니다'},
+  {k:'책',l:'책장을 넘길 때마다 새 길이 열립니다'},{k:'바람',l:'살랑이는 바람이 응원을 속삭입니다'},
+  {k:'등불',l:'작은 등불 하나가 어둠을 밝힙니다'},{k:'무지개',l:'비 온 뒤 무지개처럼 내 마음도 빛납니다'},
+  {k:'나비',l:'나비처럼 가볍게 꿈을 향해 날아갑니다'},{k:'노래',l:'흥얼흥얼 노래가 교실을 가득 채웁니다'}]},
+ {id:'len',q:'시의 길이는 어떻게 할까요?',h:'A4 시화에는 짧은 시나 보통 시가 잘 어울려요.',opts:[
+  {k:'짧은 시',d:'4줄 · 한 덩어리',n:1},{k:'보통 시',d:'8줄 · 두 덩어리',n:2},{k:'조금 긴 시',d:'12줄 · 세 덩어리',n:3}]},
+ {id:'end',q:'마지막 한 줄은 무엇으로 할까요?',h:'시를 다 읽은 사람에게 남기고 싶은 말이에요.',opts:[
+  {k:'고마워요',l:'모두사랑 우리 학교, 정말 고마워요'},{k:'함께라서 행복해요',l:'모두사랑에서 함께라서 참 행복해요'},
+  {k:'나는 할 수 있어요',l:'나는 할 수 있어요, 오늘도 한 걸음 더'},{k:'내일도 만나요',l:'내일 밤에도 우리 교실에서 또 만나요'},
+  {k:'우리 모두 사랑해요',l:'모두사랑, 그 이름처럼 우리 모두 사랑해요'}]}
+];
+
+/* ---------- 2단계: 시화 재료 ---------- */
+const P2=[
+ {id:'style',q:'어떤 그림 느낌으로 그릴까요?',h:'시화의 그림 스타일을 골라요.',opts:[
+  {k:'맑은 수채화',d:'물감이 번지는 느낌',p:'맑고 투명한 수채화 그림, 물감이 부드럽게 번지는 질감'},
+  {k:'동화책 그림',d:'따뜻하고 귀엽게',p:'따뜻한 동화책 삽화 스타일, 부드러운 선과 포근한 색'},
+  {k:'파스텔화',d:'보송보송 부드럽게',p:'부드러운 파스텔화 스타일, 보송보송한 종이 질감'},
+  {k:'색연필 그림',d:'손으로 그린 듯',p:'정성스럽게 손으로 그린 색연필 그림, 결이 살아 있는 터치'},
+  {k:'유화',d:'깊고 고급스럽게',p:'깊이 있는 고급 유화, 붓 자국이 은은하게 살아 있는 화풍'},
+  {k:'한국 수묵 담채화',d:'먹과 은은한 색',p:'한국 전통 수묵 담채화, 먹의 농담과 은은한 채색, 한지 질감'}]},
+ {id:'bg',q:'그림의 배경은 어디인가요?',h:'시가 머무를 풍경을 골라요.',opts:[
+  {k:'불 켜진 밤의 학교',d:'별과 따뜻한 창문',p:'별이 반짝이는 밤, 창문마다 따뜻한 불빛이 켜진 작은 학교'},
+  {k:'봄 꽃밭',d:'알록달록 꽃 가득',p:'햇살 아래 알록달록 꽃이 가득 핀 봄 꽃밭'},
+  {k:'푸른 바다',d:'잔잔한 파도',p:'잔잔한 파도가 반짝이는 푸른 바닷가'},
+  {k:'초록 숲길',d:'나무 사이 오솔길',p:'햇빛이 나뭇잎 사이로 비치는 초록 숲속 오솔길'},
+  {k:'눈 내리는 마을',d:'하얀 겨울 풍경',p:'하얀 눈이 소복이 내리는 조용한 겨울 마을'},
+  {k:'노을 진 공원',d:'붉은 저녁 하늘',p:'붉고 따뜻한 노을이 물든 저녁 공원'},
+  {k:'창가 책상',d:'책과 연필이 있는 교실',p:'창밖으로 달이 보이는 교실 창가, 책과 연필이 놓인 책상'}]},
+ {id:'color',q:'어떤 색이 많았으면 좋겠어요?',h:'그림 전체의 색감을 골라요.',opts:[
+  {k:'노랑 · 주황',d:'따뜻한 햇살색',p:'따뜻한 노랑과 주황 중심의 포근한 색감'},
+  {k:'하늘 · 파랑',d:'맑고 시원한 색',p:'맑은 하늘색과 파랑 중심의 시원한 색감'},
+  {k:'분홍 · 보라',d:'사랑스러운 색',p:'사랑스러운 분홍과 연보라 중심의 색감'},
+  {k:'초록 · 연두',d:'싱그러운 자연색',p:'싱그러운 초록과 연두 중심의 자연 색감'},
+  {k:'밤하늘 · 금빛',d:'깊은 밤과 별빛',p:'깊은 밤하늘색에 금빛 별빛이 어우러진 고급스러운 색감'},
+  {k:'무지개 색',d:'알록달록 다양하게',p:'조화로운 무지개빛, 밝고 다채로운 색감'}]},
+ {id:'who',q:'그림 속에 누가 있을까요?',h:'그림의 주인공을 골라요.',opts:[
+  {k:'함께 웃는 친구들',p:'다양한 모습의 친구들이 함께 웃으며 어울리는 모습(휠체어를 탄 친구도 자연스럽게 함께)'},
+  {k:'책 읽는 사람',p:'불빛 아래에서 책을 읽으며 미소 짓는 어른 학생'},
+  {k:'손잡은 두 사람',p:'서로 손을 잡고 나란히 걸어가는 두 사람의 뒷모습'},
+  {k:'선생님과 학생',p:'다정하게 설명하는 선생님과 귀 기울이는 어른 학생들'},
+  {k:'새와 꽃',p:'노래하는 작은 새와 활짝 핀 꽃'},
+  {k:'사람 없이 풍경만',p:'사람 없이 풍경만 아름답게'}]},
+ {id:'deco',q:'반짝반짝 꾸밈 요소는?',h:'그림에 더하고 싶은 것을 3개까지 골라요.',multi:3,opts:[
+  {k:'반짝이는 별',p:'반짝이는 작은 별'},{k:'흩날리는 꽃잎',p:'바람에 흩날리는 꽃잎'},{k:'나비',p:'날갯짓하는 나비'},
+  {k:'작은 하트',p:'은은한 작은 하트'},{k:'따뜻한 등불',p:'따뜻하게 빛나는 등불'},{k:'무지개',p:'부드러운 무지개'},
+  {k:'초승달',p:'고운 초승달'},{k:'음표',p:'춤추듯 떠다니는 음표'}]},
+ {id:'text',q:'그림 안에 시 글씨를 넣을까요?',h:'글씨 없이 그림만 만들고 나중에 시를 붙여도 좋아요.',opts:[
+  {k:'시 글씨를 넣어요',d:'제목과 시를 함께',v:1},{k:'그림만 그려요',d:'시 자리만 비워 두기',v:0}]},
+ {id:'place',q:'시는 어디에 놓을까요?',h:'A4 세로 종이에서 시가 들어갈 자리예요.',opts:[
+  {k:'그림 아래쪽',d:'위는 그림, 아래는 시',p:'종이 위쪽 2/3는 그림, 아래쪽 1/3은 밝고 깨끗한 여백'},
+  {k:'가운데',d:'그림이 시를 감싸요',p:'종이 가운데는 밝고 깨끗한 여백, 그림이 가장자리를 둥글게 감싸는 구도'},
+  {k:'그림 위쪽',d:'위는 시, 아래는 그림',p:'종이 위쪽 1/3은 밝고 깨끗한 여백, 아래쪽 2/3는 그림'},
+  {k:'왼쪽 옆',d:'옆에 세로로 길게',p:'종이 왼쪽 절반은 밝고 깨끗한 여백, 오른쪽에 그림'}]},
+ {id:'font',q:'글씨는 어떤 느낌일까요?',h:'시 글씨를 넣지 않아도 골라 두세요.',opts:[
+  {k:'붓글씨 손글씨',p:'정성스러운 붓글씨 느낌의 한글 손글씨'},
+  {k:'단정한 명조체',p:'단정하고 고급스러운 명조체 한글'},
+  {k:'둥근 귀여운 글씨',p:'또박또박 둥글고 귀여운 한글 글씨'}]},
+ {id:'frame',q:'테두리는 어떻게 할까요?',h:'작품을 마무리하는 액자 느낌이에요.',opts:[
+  {k:'금빛 얇은 테두리',p:'가장자리에 고급스러운 금빛 얇은 테두리'},
+  {k:'꽃 넝쿨 테두리',p:'가장자리를 두르는 작은 꽃 넝쿨 테두리'},
+  {k:'한지 종이 느낌',p:'은은한 한지 종이 질감의 바탕과 부드러운 가장자리'},
+  {k:'테두리 없이',p:'테두리 없이 그림이 종이 끝까지 자연스럽게'}]}
+];
+
+const S1={},S2={};
+P1.forEach(c=>S1[c.id]=[]);P2.forEach(c=>S2[c.id]=[]);
+
+function render(list,box,pre){
+  box.innerHTML=list.map((c,i)=>`<fieldset class="q" id="${pre}-${c.id}"><legend><span class="qt"><span class="qn">${i+1}</span>${esc(c.q)}<span class="qok" id="${pre}-ok-${c.id}">${c.multi?'여러 개 고르기':'하나 고르기'}</span></span></legend><p class="qh">${esc(c.h)}</p><div class="chips">${c.opts.map((o,j)=>`<button type="button" class="chip" aria-pressed="false" data-c="${c.id}" data-i="${j}">${esc(o.k)}${o.d?`<small>${esc(o.d)}</small>`:''}</button>`).join('')}</div></fieldset>`).join('');
+}
+render(P1,$('#p1'),'a');render(P2,$('#p2'),'b');
+
+function bindChips(box,list,S,pre,onchg){
+  box.addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    const c=list.find(x=>x.id===b.dataset.c),i=+b.dataset.i,cur=S[c.id];
+    if(c.multi){
+      const k=cur.indexOf(i);
+      if(k>=0)cur.splice(k,1);
+      else{if(cur.length>=c.multi){cur.shift()}cur.push(i)}
+    }else{S[c.id]=cur[0]===i?[]:[i]}
+    box.querySelectorAll(`.chip[data-c="${c.id}"]`).forEach(x=>x.setAttribute('aria-pressed',S[c.id].includes(+x.dataset.i)));
+    const fs=$(`#${pre}-${c.id}`),ok=$(`#${pre}-ok-${c.id}`),n=S[c.id].length;
+    fs.classList.toggle('done',n>0);fs.classList.remove('miss');
+    ok.textContent=n?(c.multi?`${n}개 골랐어요 ✓`:'골랐어요 ✓'):(c.multi?'여러 개 고르기':'하나 고르기');
+    onchg();
+  });
+}
+function dots(el,list,S){el.innerHTML=list.map(c=>`<i class="${S[c.id].length?'on':''}"></i>`).join('')}
+function missing(list,S){return list.filter(c=>!S[c.id].length)}
+function shine(b){b.classList.remove('lit');void b.offsetWidth;b.classList.add('lit')}
+function warnMiss(list,S,pre,msg){
+  const m=missing(list,S);
+  m.forEach(c=>$(`#${pre}-${c.id}`).classList.add('miss'));
+  msg.className='msg warn';
+  msg.textContent=`아직 고르지 않은 질문이 ${m.length}개 있어요. 빨간 테두리 질문을 골라 주세요.`;
+  $(`#${pre}-${m[0].id}`).scrollIntoView({block:'center'});
+}
+
+bindChips($('#p1'),P1,S1,'a',()=>{dots($('#prog1'),P1,S1);const m=missing(P1,S1).length;const g=$('#msg1');g.className='msg';g.textContent=m?`앞으로 ${m}개만 더 고르면 돼요`:'모두 골랐어요! 「나의 시 만들기」를 눌러 주세요'});
+bindChips($('#p2'),P2,S2,'b',()=>{dots($('#prog2'),P2,S2);const m=missing(P2,S2).length;const g=$('#msg2');g.className='msg';g.textContent=m?`앞으로 ${m}개만 더 고르면 돼요`:'모두 골랐어요! 「시화 프롬프트 만들기」를 눌러 주세요'});
+dots($('#prog1'),P1,S1);dots($('#prog2'),P2,S2);
+
+/* ---------- 시 만들기 ---------- */
+const one=(id)=>P1.find(c=>c.id===id).opts[S1[id][0]];
+function buildPoem(){
+  const th=one('theme'),md=one('mood'),sc=one('scene'),ln=one('len').n,en=one('end');
+  const words=S1.word.map(i=>P1[3].opts[i].l);
+  const T=shuf(th.l),M=shuf(md.l),W=shuf(words);
+  let st=[];
+  if(ln===1){st=[[sc.l[0],T[0],W[0]||M[0],en.l]]}
+  else if(ln===2){
+    const s2=[...W.slice(0,2),M[0]];while(s2.length<3)s2.push(T[2]);
+    st=[[sc.l[0],sc.l[1],T[0],T[1]],[...s2.slice(0,3),en.l]];
+  }else{
+    const s2=[W[0],T[1],W[1]||M[1],M[0]];
+    st=[[sc.l[0],sc.l[1],T[0],W[2]||T[3]],s2,[T[2],W[1]?M[1]:'별빛 같은 마음을 오늘 여기에 적어 둡니다','오늘 밤 나는 한 편의 시가 됩니다',en.l]];
+  }
+  const ti=$('#title').value.trim()||pick(th.t);
+  const po=$('#poet').value.trim();
+  return `${ti}\n\n${st.map(s=>s.join('\n')).join('\n\n')}\n\n${po?'— 시인 '+po:'— 모두사랑 시인'}`;
+}
+const poemTa=$('#poem');
+function fit(){poemTa.style.height='auto';poemTa.style.height=poemTa.scrollHeight+'px'}
+poemTa.addEventListener('input',fit);
+function make(){
+  poemTa.value=buildPoem();$('#paper1').hidden=false;fit();
+  $('#msg1').className='msg';$('#msg1').textContent='와! 나의 시가 완성되었어요. 마음에 들면 복사하기를 눌러요';
+  $('#msgc1').textContent='';
+}
+$('#make1').addEventListener('click',e=>{shine(e.currentTarget);if(missing(P1,S1).length)return warnMiss(P1,S1,'a',$('#msg1'));make();$('#paper1').scrollIntoView({block:'start'})});
+$('#again1').addEventListener('click',e=>{shine(e.currentTarget);make()});
+
+async function copy(text){
+  try{await navigator.clipboard.writeText(text);return true}catch(_){}
+  try{const t=document.createElement('textarea');t.value=text;t.setAttribute('readonly','');t.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(t);t.select();t.setSelectionRange(0,text.length);const ok=document.execCommand('copy');t.remove();return ok}catch(_){return false}
+}
+$('#copy1').addEventListener('click',async e=>{shine(e.currentTarget);const ok=await copy(poemTa.value);const m=$('#msgc1');
+  m.textContent=ok?'복사되었어요! 아래 2단계 칸에 붙여넣기 해 주세요.':'복사가 막혔어요. 시 글자를 꾹 눌러 전체 선택 후 복사해 주세요.';
+  if(ok){try{localStorage.setItem('mds-poem',poemTa.value)}catch(_){}}
+});
+
+/* ---------- 2단계 ---------- */
+const paste=$('#paste');
+function pasteState(){const v=paste.value.trim();$('#pasteok').textContent=v?'붙여넣기 완료 ✓':'아직 비어 있어요';$('#q-paste').classList.toggle('done',!!v);if(v)$('#q-paste').classList.remove('miss')}
+paste.addEventListener('input',pasteState);
+$('#bring').addEventListener('click',e=>{shine(e.currentTarget);let v=poemTa.value.trim();if(!v){try{v=localStorage.getItem('mds-poem')||''}catch(_){}}
+  if(v){paste.value=v;pasteState()}else{$('#pasteok').textContent='1단계에서 먼저 시를 만들어 주세요'}});
+
+const two=id=>P2.find(c=>c.id===id).opts[S2[id][0]];
+function buildPrompt(poem){
+  const lines=poem.split('\n');const title=lines[0].trim();
+  const text=two('text').v,deco=S2.deco.map(i=>P2[4].opts[i].p).join(', ');
+  const place=two('place').p;
+  let p=`A4 용지 세로 비율(210×297mm, 가로:세로 = 1:1.414)의 세로형 시화 작품 이미지를 만들어 주세요.
+
+[그림 스타일] ${two('style').p}
+[배경 장면] ${two('bg').p}
+[색감] ${two('color').p}
+[등장] ${two('who').p}
+[꾸밈 요소] ${deco}
+[테두리] ${two('frame').p}
+[구도] ${place}
+[분위기] 아래 시의 내용과 감정이 그대로 느껴지는 서정적이고 고급스러운 분위기, 정돈되고 여유 있는 구성, 전시회에 걸릴 만큼 완성도 높은 작품
+`;
+  if(text){
+    p+=`[시 글씨] 위의 여백에 아래 시의 제목과 본문을 ${two('font').p}로 크고 또렷하게 써 주세요. 제목은 본문보다 조금 크게, 줄바꿈은 아래와 똑같이 해 주세요.
+[중요] 한글 글자를 한 글자도 바꾸거나 빼지 말고 맞춤법 그대로 정확하게 써 주세요. 글씨가 그림에 가려지지 않게, 배경보다 진한 색으로 잘 읽히게 해 주세요.
+
+[시]
+${poem}`;
+  }else{
+    p+=`[글씨] 그림 안에는 어떤 글자도 넣지 마세요. 시를 나중에 직접 적을 수 있도록 여백 부분은 밝고 깨끗하게 비워 주세요.
+
+[참고할 시 — 그림의 분위기만 참고하고 글자로 쓰지 마세요]
+${poem}`;
+  }
+  p+=`
+
+[주의] 사람은 따뜻하고 존중받는 모습으로 자연스럽게 그리고, 손과 얼굴이 어색하지 않게 해 주세요.`;
+  return p;
+}
+$('#make2').addEventListener('click',e=>{shine(e.currentTarget);const v=paste.value.trim();const m=$('#msg2');
+  if(!v){$('#q-paste').classList.add('miss');m.className='msg warn';m.textContent='먼저 1단계에서 만든 시를 붙여넣기 해 주세요.';$('#q-paste').scrollIntoView({block:'center'});return}
+  if(missing(P2,S2).length)return warnMiss(P2,S2,'b',m);
+  $('#ptext').textContent=buildPrompt(v);$('#pbox').hidden=false;$('#gem').hidden=true;$('#msgc2').textContent='';
+  m.className='msg';m.textContent='시화 주문서가 완성되었어요! 노란 버튼으로 복사해요';
+  $('#pbox').scrollIntoView({block:'start'});
+});
+$('#copy2').addEventListener('click',async e=>{shine(e.currentTarget);const ok=await copy($('#ptext').textContent);
+  $('#msgc2').className=ok?'msg':'msg warn';
+  $('#msgc2').textContent=ok?'복사되었어요! 아래 파란 버튼으로 제미나이를 열어요.':'복사가 막혔어요. 글자를 꾹 눌러 전체 선택 후 복사해 주세요.';
+  const g=$('#gem');g.hidden=false;g.scrollIntoView({block:'center'});
+});
+$('#gemb').addEventListener('click',e=>shine(e.currentTarget));
+}
+</script>
+</body>
+</html>
