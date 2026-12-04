@@ -310,14 +310,14 @@ html{scroll-padding-top:84px}
 @media(max-width:600px){.kk-b{grid-template-columns:1fr}.kk-h{align-items:flex-start}.kk-i{width:52px;height:52px;border-radius:16px}.kk-i .kic{width:30px;height:30px}}
 </style>
 <style>
-.totop{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;gap:0;width:68px;height:68px;padding:0;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(180deg,#fff6 0,#fff0 50%),linear-gradient(#ffe7a8,#f1b947);color:#2b1d07;font:900 15px/1 "Noto Sans KR",sans-serif;box-shadow:0 6px 0 #8a5d14,0 12px 22px #00000080,inset 0 2px 0 #fffbe8;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility .3s}
+.totop{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:45;display:grid;place-items:center;gap:0;width:68px;height:68px;padding:0;border:0;border-radius:50%;cursor:pointer;background:linear-gradient(180deg,#fff6 0,#fff0 50%),linear-gradient(#ffe7a8,#f1b947);color:#2b1d07;font:900 20px/1 "Noto Sans KR",sans-serif;letter-spacing:-.04em;padding-bottom:7px;box-shadow:0 6px 0 #8a5d14,0 12px 22px #00000080,inset 0 2px 0 #fffbe8;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .3s,transform .3s,visibility .3s}
 .totop.show{opacity:1;visibility:visible;transform:none}
 .totop:active{transform:translateY(5px);box-shadow:0 1px 0 #8a5d14,0 4px 10px #00000080}
-.totop svg{width:22px;height:22px;margin-bottom:-6px}
+.totop svg{width:16px;height:16px;margin-bottom:-10px}
 .totop.lit{animation:litt .9s ease-out}
 @keyframes litt{35%{box-shadow:0 6px 0 #8a5d14,0 0 28px 10px #ffe39acc}}
-@media(max-width:1099px){.totop{width:54px;height:54px;font-size:13px}.totop svg{width:18px;height:18px;margin-bottom:-5px}}
-@media(max-width:600px){.totop{width:48px;height:48px;font-size:12px;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.totop svg{width:16px;height:16px;margin-bottom:-4px}}
+@media(max-width:1099px){.totop{width:58px;height:58px;font-size:17px}.totop svg{width:13px;height:13px;margin-bottom:-9px}}
+@media(max-width:600px){.totop{width:52px;height:52px;font-size:16px;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom))}.totop svg{width:12px;height:12px;margin-bottom:-9px}}
 </style>
 <button class="totop" id="totop" type="button" aria-label="페이지 맨 위로 이동"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg>맨위</button>
 <nav class="topbar" id="topbar" aria-label="진행 상황">
