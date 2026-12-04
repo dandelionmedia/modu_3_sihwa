@@ -191,7 +191,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
     <div class="head">
       <span class="tag"><b>2</b>2단계 · 시화 꾸미기</span>
       <h2>나의 시에 그림 옷을 입혀요</h2>
-      <p>1단계에서 복사한 시를 아래 칸에 붙여넣기 해 주세요. 그다음 그림의 모습을 하나씩 골라요.</p>
+      <p>1단계에서 만든 시가 아래 칸에 저절로 들어와요. 다른 시를 쓰려면 붙여넣기 해 주세요. 그다음 그림의 모습을 하나씩 골라요.</p>
     </div>
     <fieldset class="q" id="q-paste">
       <legend><span class="qt"><span class="qn">✎</span>내 시 붙여넣기<span class="qok" id="pasteok">아직 비어 있어요</span></span></legend>
@@ -228,13 +228,13 @@ footer b{color:var(--gold);font-weight:400}
     <div class="head" style="text-align:center;justify-items:center">
       <span class="tag"><b>3</b>3단계 · 시화 프롬프트 완성</span>
       <h2>A4 시화 주문서가 완성돼요</h2>
-      <p>모두 골랐다면 아래 버튼을 눌러 주세요. 제미나이에게 보낼 그림 주문서(프롬프트)가 만들어져요.</p>
+      <p>2단계를 모두 고르면 내 시 글자가 담긴 시화 프롬프트가 아래에 저절로 나타나요. 노란 버튼 하나로 전부 복사돼요.</p>
     </div>
-    <div class="bar"><button class="btn" id="make2" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 15l3-3 2 2 3-4"/><circle cx="9.5" cy="8" r="1.4"/></svg>시화 프롬프트 만들기</button></div>
+    <div class="bar"><button class="btn" id="make2" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M8 15l3-3 2 2 3-4"/><circle cx="9.5" cy="8" r="1.4"/></svg>시화 프롬프트 다시 보기</button></div>
     <div class="prog" id="prog2" aria-hidden="true"></div>
     <p class="msg" id="msg2" role="status" aria-live="polite"></p>
     <div class="prompt" id="pbox" hidden>
-      <h3>나의 시화 이미지 생성 프롬프트</h3>
+      <h3>나의 시가 담긴 A4 시화 이미지 생성 프롬프트</h3>
       <pre id="ptext"></pre>
       <div class="bar"><button class="btn gold" id="copy2" type="button"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg>시화 프롬프트 복사하기</button></div>
       <p class="msg" id="msgc2" role="status" aria-live="polite"></p>
@@ -250,7 +250,7 @@ footer b{color:var(--gold);font-weight:400}
       </ol>
       <a class="btn gemb" id="gemb" href="https://gemini.google.com/app" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z" fill="currentColor"/></svg>구글 제미나이 열기</a>
     </div>
-    <p class="note">한글 글씨가 조금 틀리게 나오면 제미나이에게 “시 글자를 정확하게 고쳐 줘”라고 말해 보세요. 글씨 없는 그림만 완성해도 훌륭한 작품이에요.</p>
+    <p class="note">한글 글씨가 조금 틀리게 나오면 제미나이에게 “시 글자를 정확하게 고쳐 줘”라고 말해 보세요. 글자를 고치기 어려우면 그림만 감상해도 훌륭한 작품이에요.</p>
   </div>
 </section>
 </main>
@@ -336,14 +336,12 @@ const P2=[
   {k:'반짝이는 별',p:'반짝이는 작은 별'},{k:'흩날리는 꽃잎',p:'바람에 흩날리는 꽃잎'},{k:'나비',p:'날갯짓하는 나비'},
   {k:'작은 하트',p:'은은한 작은 하트'},{k:'따뜻한 등불',p:'따뜻하게 빛나는 등불'},{k:'무지개',p:'부드러운 무지개'},
   {k:'초승달',p:'고운 초승달'},{k:'음표',p:'춤추듯 떠다니는 음표'}]},
- {id:'text',q:'그림 안에 시 글씨를 넣을까요?',h:'글씨 없이 그림만 만들고 나중에 시를 붙여도 좋아요.',opts:[
-  {k:'시 글씨를 넣어요',d:'제목과 시를 함께',v:1},{k:'그림만 그려요',d:'시 자리만 비워 두기',v:0}]},
  {id:'place',q:'시는 어디에 놓을까요?',h:'A4 세로 종이에서 시가 들어갈 자리예요.',opts:[
   {k:'그림 아래쪽',d:'위는 그림, 아래는 시',p:'종이 위쪽 2/3는 그림, 아래쪽 1/3은 밝고 깨끗한 여백'},
   {k:'가운데',d:'그림이 시를 감싸요',p:'종이 가운데는 밝고 깨끗한 여백, 그림이 가장자리를 둥글게 감싸는 구도'},
   {k:'그림 위쪽',d:'위는 시, 아래는 그림',p:'종이 위쪽 1/3은 밝고 깨끗한 여백, 아래쪽 2/3는 그림'},
   {k:'왼쪽 옆',d:'옆에 세로로 길게',p:'종이 왼쪽 절반은 밝고 깨끗한 여백, 오른쪽에 그림'}]},
- {id:'font',q:'글씨는 어떤 느낌일까요?',h:'시 글씨를 넣지 않아도 골라 두세요.',opts:[
+ {id:'font',q:'글씨는 어떤 느낌일까요?',h:'그림 속에 들어갈 내 시의 글씨 모양이에요.',opts:[
   {k:'붓글씨 손글씨',p:'정성스러운 붓글씨 느낌의 한글 손글씨'},
   {k:'단정한 명조체',p:'단정하고 고급스러운 명조체 한글'},
   {k:'둥근 귀여운 글씨',p:'또박또박 둥글고 귀여운 한글 글씨'}]},
@@ -390,7 +388,9 @@ function warnMiss(list,S,pre,msg){
 }
 
 bindChips($('#p1'),P1,S1,'a',()=>{dots($('#prog1'),P1,S1);const m=missing(P1,S1).length;const g=$('#msg1');g.className='msg';g.textContent=m?`앞으로 ${m}개만 더 고르면 돼요`:'모두 골랐어요! 「나의 시 만들기」를 눌러 주세요'});
-bindChips($('#p2'),P2,S2,'b',()=>{dots($('#prog2'),P2,S2);const m=missing(P2,S2).length;const g=$('#msg2');g.className='msg';g.textContent=m?`앞으로 ${m}개만 더 고르면 돼요`:'모두 골랐어요! 「시화 프롬프트 만들기」를 눌러 주세요'});
+bindChips($('#p2'),P2,S2,'b',()=>{dots($('#prog2'),P2,S2);const m=missing(P2,S2).length;const g=$('#msg2');g.className='msg';
+  if(m){g.textContent=`앞으로 ${m}개만 더 고르면 시화 프롬프트가 나타나요`;return}
+  if(!showPrompt(true)){g.className='msg warn';g.textContent='모두 골랐어요! 이제 1단계에서 시를 만들거나 위 칸에 시를 붙여넣기 해 주세요'}});
 dots($('#prog1'),P1,S1);dots($('#prog2'),P2,S2);
 
 /* ---------- 시 만들기 ---------- */
@@ -412,13 +412,14 @@ function buildPoem(){
   const po=$('#poet').value.trim();
   return `${ti}\n\n${st.map(s=>s.join('\n')).join('\n\n')}\n\n${po?'— 시인 '+po:'— 모두사랑 시인'}`;
 }
-const poemTa=$('#poem');
+const poemTa=$('#poem'),paste=$('#paste');
 function fit(){poemTa.style.height='auto';poemTa.style.height=poemTa.scrollHeight+'px'}
-poemTa.addEventListener('input',fit);
+poemTa.addEventListener('input',()=>{fit();paste.value=poemTa.value;pasteState();if(!$('#pbox').hidden)showPrompt(false)});
 function make(){
   poemTa.value=buildPoem();$('#paper1').hidden=false;fit();
   $('#msg1').className='msg';$('#msg1').textContent='와! 나의 시가 완성되었어요. 마음에 들면 복사하기를 눌러요';
   $('#msgc1').textContent='';
+  paste.value=poemTa.value;pasteState();if(!$('#pbox').hidden)showPrompt(false);
 }
 $('#make1').addEventListener('click',e=>{shine(e.currentTarget);if(missing(P1,S1).length)return warnMiss(P1,S1,'a',$('#msg1'));make();$('#paper1').scrollIntoView({block:'start'})});
 $('#again1').addEventListener('click',e=>{shine(e.currentTarget);make()});
@@ -433,16 +434,15 @@ $('#copy1').addEventListener('click',async e=>{shine(e.currentTarget);const ok=a
 });
 
 /* ---------- 2단계 ---------- */
-const paste=$('#paste');
 function pasteState(){const v=paste.value.trim();$('#pasteok').textContent=v?'붙여넣기 완료 ✓':'아직 비어 있어요';$('#q-paste').classList.toggle('done',!!v);if(v)$('#q-paste').classList.remove('miss')}
-paste.addEventListener('input',pasteState);
+paste.addEventListener('input',()=>{pasteState();if(!$('#pbox').hidden||!missing(P2,S2).length)showPrompt(false)});
 $('#bring').addEventListener('click',e=>{shine(e.currentTarget);let v=poemTa.value.trim();if(!v){try{v=localStorage.getItem('mds-poem')||''}catch(_){}}
-  if(v){paste.value=v;pasteState()}else{$('#pasteok').textContent='1단계에서 먼저 시를 만들어 주세요'}});
+  if(v){paste.value=v;pasteState();showPrompt(true)}else{$('#pasteok').textContent='1단계에서 먼저 시를 만들어 주세요'}});
 
 const two=id=>P2.find(c=>c.id===id).opts[S2[id][0]];
 function buildPrompt(poem){
   const lines=poem.split('\n');const title=lines[0].trim();
-  const text=two('text').v,deco=S2.deco.map(i=>P2[4].opts[i].p).join(', ');
+  const deco=S2.deco.map(i=>P2[4].opts[i].p).join(', ');
   const place=two('place').p;
   let p=`A4 용지 세로 비율(210×297mm, 가로:세로 = 1:1.414)의 세로형 시화 작품 이미지를 만들어 주세요.
 
@@ -455,24 +455,25 @@ function buildPrompt(poem){
 [구도] ${place}
 [분위기] 아래 시의 내용과 감정이 그대로 느껴지는 서정적이고 고급스러운 분위기, 정돈되고 여유 있는 구성, 전시회에 걸릴 만큼 완성도 높은 작품
 `;
-  if(text){
-    p+=`[시 글씨] 위의 여백에 아래 시의 제목과 본문을 ${two('font').p}로 크고 또렷하게 써 주세요. 제목은 본문보다 조금 크게, 줄바꿈은 아래와 똑같이 해 주세요.
+  p+=`[시 글씨] 위의 여백에 아래 시의 제목과 본문을 ${two('font').p}로 크고 또렷하게 써 주세요. 제목은 본문보다 조금 크게, 줄바꿈은 아래와 똑같이 해 주세요.
 [중요] 한글 글자를 한 글자도 바꾸거나 빼지 말고 맞춤법 그대로 정확하게 써 주세요. 글씨가 그림에 가려지지 않게, 배경보다 진한 색으로 잘 읽히게 해 주세요.
 
 [시]
 ${poem}`;
-  }else{
-    p+=`[글씨] 그림 안에는 어떤 글자도 넣지 마세요. 시를 나중에 직접 적을 수 있도록 여백 부분은 밝고 깨끗하게 비워 주세요.
-
-[참고할 시 — 그림의 분위기만 참고하고 글자로 쓰지 마세요]
-${poem}`;
-  }
   p+=`
 
 [주의] 사람은 따뜻하고 존중받는 모습으로 자연스럽게 그리고, 손과 얼굴이 어색하지 않게 해 주세요.`;
   return p;
 }
-$('#make2').addEventListener('click',e=>{shine(e.currentTarget);const v=paste.value.trim();const m=$('#msg2');
+function getPoem(){let v=paste.value.trim();if(!v){v=poemTa.value.trim();if(v){paste.value=v;pasteState()}}return v}
+function showPrompt(auto){const v=getPoem();if(!v||missing(P2,S2).length)return false;
+  const t=buildPrompt(v),was=!$('#pbox').hidden,same=$('#ptext').textContent===t;
+  $('#ptext').textContent=t;$('#pbox').hidden=false;
+  if(!same){$('#gem').hidden=true;$('#msgc2').textContent=''}
+  const m=$('#msg2');m.className='msg';m.textContent='나의 시가 담긴 시화 프롬프트가 완성되었어요! 노란 버튼으로 한 번에 복사해요';
+  if(auto&&!was)setTimeout(()=>$('#pbox').scrollIntoView({block:'start'}),250);
+  return true}
+$('#make2').addEventListener('click',e=>{shine(e.currentTarget);const v=getPoem();const m=$('#msg2');
   if(!v){$('#q-paste').classList.add('miss');m.className='msg warn';m.textContent='먼저 1단계에서 만든 시를 붙여넣기 해 주세요.';$('#q-paste').scrollIntoView({block:'center'});return}
   if(missing(P2,S2).length)return warnMiss(P2,S2,'b',m);
   $('#ptext').textContent=buildPrompt(v);$('#pbox').hidden=false;$('#gem').hidden=true;$('#msgc2').textContent='';
