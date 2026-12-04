@@ -168,6 +168,33 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 @media(max-width:600px){.topbar{gap:5px;padding:8px}.topbar a{flex-direction:column;gap:2px;padding:6px 4px;font-size:14px;text-align:center}.topbar span{display:none}.topbar em{margin:0;font-size:13px}.topbar b{width:26px;height:26px;font-size:14px}}
 html{scroll-padding-top:84px}
 </style>
+<style>
+.kakao{position:relative;max-width:860px;margin:30px auto 0;padding:clamp(20px,3.4vw,32px);border-radius:26px;background:linear-gradient(160deg,#3a2a12 0%,#241838 55%,#1c1433 100%);border:2px solid #fee500aa;box-shadow:0 0 0 6px #fee5001a,0 24px 50px #00000066;text-align:left;color:var(--ink)}
+.kakao::before{content:"";position:absolute;inset:8px;border:1px dashed #fee50044;border-radius:20px;pointer-events:none}
+.paper .kakao{margin-top:26px}
+.kk-h{display:flex;gap:16px;align-items:center}
+.kk-i{flex:none;display:grid;place-items:center;width:62px;height:62px;border-radius:20px;background:#fee500;color:#3b1e1e;box-shadow:0 5px 0 #b8a400}
+.kk-i .kic{width:36px;height:36px}
+.kakao h3{font-size:clamp(23px,3.4vw,30px);color:#fff4b0;margin:0 0 4px}
+.kakao p{margin:0;font-size:clamp(17px,2.3vw,19px);color:var(--soft);line-height:1.65}
+.kk-b{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}
+.btn.kbtn{--c1:#fff27a;--c2:#fee500;color:#3b1e1e;font-family:"Noto Sans KR",sans-serif;font-weight:900;font-size:clamp(19px,2.6vw,23px);min-height:84px;padding:12px 16px;gap:12px;box-shadow:0 9px 0 #a89600,0 16px 26px #00000066,inset 0 2px 0 #fffbd0}
+.btn.kbtn:active{box-shadow:0 2px 0 #a89600}
+.btn.kbtn.c2{--c1:#ffe48a;--c2:#ffc93c;box-shadow:0 9px 0 #a8770c,0 16px 26px #00000066,inset 0 2px 0 #fff6d6}
+.btn.kbtn.c2:active{box-shadow:0 2px 0 #a8770c}
+.kbtn .kic{width:30px;height:30px;flex:none}
+.kbtn span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.2}
+.kbtn small{font-size:.66em;font-weight:700;opacity:.8}
+.btn.kbtn.lit{animation:litk .95s ease-out}
+@keyframes litk{35%{box-shadow:0 9px 0 #a89600,0 0 34px 12px #fff59acc,0 0 80px 30px #fee50077}}
+.kk-m{margin-top:14px!important;text-align:center;font-weight:700;color:#fff27a!important;min-height:1px}
+.kk-steps{display:grid;gap:8px;margin:18px 0 0;padding:16px 18px;border-radius:16px;background:#00000033;list-style:none;counter-reset:k}
+.kk-steps li{counter-increment:k;display:flex;gap:10px;align-items:flex-start;font-size:clamp(17px,2.3vw,19px);font-weight:500}
+.kk-steps li::before{content:counter(k);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fee500;color:#3b1e1e;font-weight:900;font-size:16px}
+.kakao.big{max-width:960px;margin-top:40px;border-width:3px}
+.kakao.big .kk-i{width:76px;height:76px}.kakao.big .kk-i .kic{width:44px;height:44px}
+@media(max-width:600px){.kk-b{grid-template-columns:1fr}.kk-h{align-items:flex-start}.kk-i{width:52px;height:52px;border-radius:16px}.kk-i .kic{width:30px;height:30px}}
+</style>
 <nav class="topbar" id="topbar" aria-label="진행 상황">
   <a href="#step1" id="tp1"><b>1</b><span>시 쓰기</span><em id="tc1">0/6</em></a>
   <a href="#step2" id="tp2"><b>2</b><span>시화 꾸미기</span><em id="tc2">0/9</em></a>
@@ -238,6 +265,11 @@ html{scroll-padding-top:84px}
         <button class="btn sub" id="again1" type="button">같은 선택으로 다시 쓰기</button>
       </div>
       <p class="ptip" id="msgc1" role="status" aria-live="polite"></p>
+      <div class="kakao " data-copy="poem">
+  <div class="kk-h"><span class="kk-i"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21.3c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="currentColor"/></svg></span><div><h3>내 시를 우리 반 톡방에 자랑해요</h3><p>우리 반 버튼을 누르면 <b style="color:#fff27a">내 시가 저절로 복사</b>되고 오픈톡방이 열려요. 입력 칸을 꾹 눌러 <b>붙여넣기</b> → <b>보내기</b>!</p></div></div>
+  <div class="kk-b"><a class="btn kbtn" href="https://open.kakao.com/o/geZCKOVi" target="_blank" rel="noopener"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21.3c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="currentColor"/></svg><span><small>모두사랑</small>가꿈반 오픈톡방</span></a><a class="btn kbtn c2" href="https://open.kakao.com/o/gW1YKOVi" target="_blank" rel="noopener"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21.3c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="currentColor"/></svg><span><small>모두사랑</small>채움반 오픈톡방</span></a></div>
+  <p class="kk-m" role="status" aria-live="polite"></p>
+</div>
     </div>
   </div>
 </section>
@@ -259,6 +291,11 @@ html{scroll-padding-top:84px}
       </div>
     </fieldset>
     <div id="p2"></div>
+    <div class="kakao " data-copy="poem">
+  <div class="kk-h"><span class="kk-i"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21.3c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="currentColor"/></svg></span><div><h3>시화 재료를 다 골랐나요? 내 시도 나눠요</h3><p>반 버튼을 누르면 내 시가 복사되고 톡방이 열려요. 시화 그림이 완성되면 3단계 아래 배너에서 그림도 올려요!</p></div></div>
+  <div class="kk-b"><a class="btn kbtn" href="https://open.kakao.com/o/geZCKOVi" target="_blank" rel="noopener"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21.3c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="currentColor"/></svg><span><small>모두사랑</small>가꿈반 오픈톡방</span></a><a class="btn kbtn c2" href="https://open.kakao.com/o/gW1YKOVi" target="_blank" rel="noopener"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21.3c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="currentColor"/></svg><span><small>모두사랑</small>채움반 오픈톡방</span></a></div>
+  <p class="kk-m" role="status" aria-live="polite"></p>
+</div>
     </div><aside class="sum" aria-label="나의 시화 설계도"><h3>나의 시화 설계도</h3><p class="sp" id="sumpoem">아직 시가 없어요</p><dl id="sum2"></dl><button class="btn" type="button" data-go="#make2">프롬프트 보기</button></aside></div>
   </div>
 </section>
@@ -310,6 +347,17 @@ footer b{color:var(--gold);font-weight:400}
       </ol>
       <a class="btn gemb" id="gemb" href="https://gemini.google.com/app" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z" fill="currentColor"/></svg>구글 제미나이 열기</a>
     </div>
+<div class="kakao big" data-copy="">
+  <div class="kk-h"><span class="kk-i"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21.3c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="currentColor"/></svg></span><div><h3>완성한 시화 그림을 오픈톡방에 자랑해요!</h3><p>그림을 다 만들었다면 우리 반 친구들, 선생님과 함께 감상해요.</p></div></div>
+  <ol class="kk-steps">
+    <li>제미나이에서 완성된 시화 그림을 눌러 크게 봐요.</li>
+    <li>아래쪽 <b>다운로드(저장)</b> 버튼을 눌러 휴대폰 앨범에 저장해요.</li>
+    <li>아래 노란 버튼으로 우리 반 오픈톡방에 들어가요.</li>
+    <li>톡방 입력 칸 왼쪽 <b>＋</b> → <b>앨범</b> → 내 시화 그림을 골라 <b>전송</b>해요.</li>
+  </ol>
+  <div class="kk-b"><a class="btn kbtn" href="https://open.kakao.com/o/geZCKOVi" target="_blank" rel="noopener"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21.3c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="currentColor"/></svg><span><small>모두사랑</small>가꿈반 오픈톡방</span></a><a class="btn kbtn c2" href="https://open.kakao.com/o/gW1YKOVi" target="_blank" rel="noopener"><svg class="kic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.6 21.3c-.1.4.3.7.6.5l4.3-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.6 10-8S17.5 3 12 3z" fill="currentColor"/></svg><span><small>모두사랑</small>채움반 오픈톡방</span></a></div>
+  <p class="kk-m" role="status" aria-live="polite"></p>
+</div>
     <div class="bar" style="margin-top:34px"><button class="btn sub" id="reset" type="button">다음 친구를 위해 처음부터 다시 하기</button></div>
     <div class="gem" id="rsure" hidden style="max-width:560px;border-color:var(--rose)"><h3 style="font-size:26px">정말 처음부터 할까요?</h3><p style="color:var(--soft);font-size:19px;margin:6px 0 18px">만든 시와 고른 것이 모두 지워져요. 필요한 시는 먼저 복사해 두세요.</p><div class="bar" style="margin:0"><button class="btn" id="rsyes" type="button">네, 지울게요</button><button class="btn sub" id="rsno" type="button">아니요</button></div></div>
     <p class="note">한글 글씨가 조금 틀리게 나오면 제미나이에게 “시 글자를 정확하게 고쳐 줘”라고 말해 보세요. 글자를 고치기 어려우면 그림만 감상해도 훌륭한 작품이에요.</p>
@@ -569,6 +617,14 @@ $('#copy2').addEventListener('click',async e=>{shine(e.currentTarget);const ok=a
 });
 $('#gemb').addEventListener('click',e=>shine(e.currentTarget));
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',e=>{shine(e.currentTarget);$(b.dataset.go).click()}));
+document.querySelectorAll('.kakao').forEach(k=>k.querySelectorAll('.kbtn').forEach(a=>a.addEventListener('click',async e=>{
+  shine(a);const m=k.querySelector('.kk-m');
+  if(k.dataset.copy!=='poem'){m.textContent='톡방이 열려요. ＋ → 앨범에서 내 시화 그림을 골라 보내요!';return}
+  const v=(poemTa.value||paste.value).trim();
+  if(!v){m.textContent='톡방이 열려요. 시를 먼저 만들면 저절로 복사돼요!';return}
+  const ok=await copy(v);
+  m.textContent=ok?'내 시가 복사되었어요! 톡방 입력 칸을 꾹 눌러 붙여넣기 해요.':'톡방이 열려요. 시를 꾹 눌러 직접 복사해 주세요.';
+})));
 new MutationObserver(upd).observe($('#pbox'),{attributes:true,attributeFilter:['hidden']});
 const tb=$('#topbar');new IntersectionObserver(([en])=>tb.classList.toggle('show',!en.isIntersecting),{rootMargin:'-120px 0px 0px 0px'}).observe($('.hero'));
 const secObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const k=en.target.id.slice(-1);['1','2','3'].forEach(x=>$('#tp'+x).classList.toggle('on',x===k))}}),{rootMargin:'-45% 0px -50% 0px'});
@@ -584,6 +640,7 @@ $('#rsyes').addEventListener('click',()=>{
   ['#title','#poet','#myline'].forEach(i=>$(i).value='');poemTa.value='';paste.value='';pasteState();
   try{localStorage.removeItem('mds-poem')}catch(_){}
   ['#paper1','#pbox','#gem','#rsure'].forEach(i=>$(i).hidden=true);
+  document.querySelectorAll('.kk-m').forEach(x=>x.textContent='');
   ['#msg1','#msg2','#msgc1','#msgc2'].forEach(i=>{$(i).textContent='';$(i).className=i.includes('c1')?'ptip':'msg'});
   dots($('#prog1'),P1,S1);dots($('#prog2'),P2,S2);
   scrollTo({top:0});
