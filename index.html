@@ -6,18 +6,19 @@
 <title>오늘 밤, 나는 시인</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 따뜻하고 품격 있는 밤의 낭독회 — 학습자를 시인으로 대접한다
    IDEA: 불 켜진 야간학교 교실에서 펼쳐 놓은 한 권의 시집과 원고지
    PICTURE: 별이 뜬 밤, 창마다 불이 켜진 학교와 금빛 펜 자국
    COLOUR and TYPE: 깊은 밤보라 바탕, 등불빛 금색, 장미빛 버튼, 상아색 원고지 / Gowun Batang + Gowun Dodum
    LAYOUT: 크고 쉬운 한 줄 흐름 — 1단계 시 쓰기, 2단계 시화 프롬프트, 3단계 제미나이 */
-:root{color-scheme:dark;--bg:#160f27;--bg2:#1f1638;--card:#271c45;--line:#3d2f66;--ink:#f6efe1;--soft:#cbbfe0;--gold:#ffd98a;--gold2:#e9b44c;--rose:#ff8a7a;--rose2:#d9584a;--paper:#fbf5e6;--pink:#2b2238}
+:root{color-scheme:dark;--bg:#160f27;--bg2:#1f1638;--card:#271c45;--line:#4c3c7e;--ink:#f6efe1;--soft:#e4dcf4;--gold:#ffd98a;--gold2:#e9b44c;--rose:#ff8a7a;--rose2:#d9584a;--paper:#fbf5e6;--pink:#2b2238}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Gowun Dodum","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
-h1,h2,h3{font-family:"Gowun Batang",serif;margin:0;text-wrap:balance;line-height:1.15}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 19px/1.75 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:break-word}
+h1,h2,h3{font-family:"Nanum Myeongjo",serif;font-weight:800;margin:0;text-wrap:balance;line-height:1.2;letter-spacing:-.01em}
+b,strong{font-weight:700}
 .band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
 .wrap{max-width:1100px;margin:0 auto}
 html{scroll-padding-top:20px;scroll-behavior:smooth}
@@ -30,24 +31,29 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 <style>
 .hero{position:relative;overflow:hidden;background:radial-gradient(120% 90% at 70% 10%,#3a2766 0%,#1f1638 45%,var(--bg) 100%);padding-bottom:0}
 .hero .wrap{display:grid;gap:12px;text-align:center;position:relative;z-index:2}
-.school{display:inline-block;margin:0 auto;padding:8px 18px;border:1px solid var(--line);border-radius:99px;color:var(--gold);font-size:17px;background:#ffffff0d}
-.hero h1{font-size:clamp(38px,7vw,64px);color:var(--ink);font-weight:700}
-.hero h1 span{display:block;font-size:.5em;color:var(--soft);font-weight:400;margin-bottom:10px}
-.hero p{margin:0 auto;max-width:34em;color:var(--soft);font-size:clamp(17px,2.2vw,20px)}
+.school{display:inline-block;margin:0 auto;padding:9px 20px;border:1px solid #ffd98a66;border-radius:99px;color:#ffe8b8;font-size:17px;font-weight:700;background:#ffd98a14}
+.hero h1{font-size:clamp(40px,7.4vw,70px);color:#fff8e8;font-weight:800;text-shadow:0 0 28px #ffd98a55,0 2px 0 #00000055}
+.hero h1 span{display:block;font-size:.42em;color:var(--gold);font-weight:700;margin-bottom:12px;letter-spacing:.02em}
+.hero p{margin:4px auto 0;max-width:30em;color:var(--soft);font-size:clamp(18px,2.4vw,22px);line-height:1.7}
+.orn{display:block;margin:6px auto 2px;width:min(260px,70%);height:22px;color:var(--gold)}
+.shoot{animation:shoot 7s ease-in 2s infinite;opacity:0}
+@keyframes shoot{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}12%{opacity:0;transform:translate(-260px,120px)}100%{opacity:0;transform:translate(-260px,120px)}}
 .scene{display:block;width:100%;height:auto;max-height:340px;margin-top:6px}
 .tw{animation:tw 3.2s ease-in-out infinite}
 @keyframes tw{50%{opacity:.25}}
 .win{animation:glowwin 4s ease-in-out infinite}
 @keyframes glowwin{50%{opacity:.75}}
 .steps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
-.steps a{flex:1 1 200px;max-width:300px;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:19px}
-.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2b1d07;font-family:"Gowun Batang",serif;font-size:20px;flex:none}
+.steps a{flex:1 1 200px;max-width:300px;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;background:linear-gradient(#2f2354,#241a44);border:1px solid #5d4b94;color:var(--ink);text-decoration:none;font-size:20px;font-weight:700;box-shadow:0 5px 0 #120b22;transition:transform .12s}
+.steps a:active{transform:translateY(4px)}
+.steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2b1d07;font-family:"Nanum Myeongjo",serif;font-size:20px;flex:none}
 @media(max-width:600px){.steps{flex-wrap:nowrap;gap:6px}.steps a{flex:1 1 0;flex-direction:column;gap:4px;padding:10px 4px;font-size:15px;text-align:center;border-radius:14px}.steps b{width:32px;height:32px;font-size:17px}}
 </style>
 <header class="band hero">
   <div class="wrap">
     <div class="school">대전 모두사랑장애인야간학교 · AI 디지털교육 3차시</div>
     <h1><span>모두사랑 시화 교실</span>오늘 밤, 나는 시인입니다</h1>
+    <svg class="orn" viewBox="0 0 260 22" aria-hidden="true"><path d="M0 11H104M156 11H260" stroke="currentColor" stroke-width="1.2" opacity=".7"/><path d="M130 2l5 9-5 9-5-9z" fill="currentColor"/><circle cx="114" cy="11" r="2.5" fill="currentColor"/><circle cx="146" cy="11" r="2.5" fill="currentColor"/></svg>
     <p>마음에 드는 말을 고르기만 하면 나만의 시가 태어나요. 그 시로 A4 크기의 멋진 시화를 그려 봐요.</p>
     <nav class="steps" aria-label="단계 바로가기">
       <a href="#step1"><b>1</b>시 쓰기</a>
@@ -65,6 +71,8 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
     <circle cx="960" cy="70" r="90" fill="url(#halo)"/>
     <circle cx="960" cy="70" r="38" fill="url(#moon)"/>
     <circle cx="975" cy="62" r="34" fill="#2a1f4a" opacity=".55"/>
+    <g class="shoot"><path d="M1180 20 l-70 32" stroke="#fff3cf" stroke-width="2.5" stroke-linecap="round"/><circle cx="1180" cy="20" r="3" fill="#fff"/></g>
+    <g class="tw" style="animation-delay:.7s"><use href="#st" x="300" y="56"/><use href="#st" x="700" y="180"/><use href="#st" x="1050" y="60"/><use href="#st" x="40" y="90"/><use href="#st" x="470" y="120"/></g>
     <g class="tw"><use href="#st" x="120" y="60"/><use href="#st" x="330" y="30"/><use href="#st" x="780" y="40"/><use href="#st" x="1110" y="120"/></g>
     <g class="tw" style="animation-delay:1.4s"><use href="#st" x="220" y="130"/><use href="#st" x="560" y="24"/><use href="#st" x="860" y="140"/><use href="#st" x="60" y="170"/></g>
     <path d="M140 210 C 320 120, 470 230, 620 150 S 880 110, 1060 170" fill="none" stroke="#ffd98a" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>
@@ -97,32 +105,37 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 .stage{background:var(--bg)}
 .stage.alt{background:var(--bg2)}
 .head{display:grid;gap:8px;margin-bottom:26px}
-.tag{display:inline-flex;align-items:center;gap:10px;color:var(--gold);font-size:19px}
-.tag b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#2b1d07;font-family:"Gowun Batang",serif;font-size:22px}
-.head h2{font-size:clamp(32px,5vw,46px)}
-.head p{margin:0;color:var(--soft);font-size:clamp(18px,2.3vw,21px);max-width:38em}
-.q{border:1px solid var(--line);background:var(--card);border-radius:24px;padding:clamp(18px,3vw,30px);margin:0 0 18px;transition:border-color .3s, box-shadow .3s}
-.q.done{border-color:#8f7a3e}
+.tag{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-size:20px;font-weight:700}
+.tag b{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#2b1d07;font-family:"Nanum Myeongjo",serif;font-size:22px}
+.head h2{font-size:clamp(34px,5.4vw,52px);color:#fff8e8}
+.head h2::after{content:"";display:block;width:72px;height:3px;margin-top:16px;border-radius:3px;background:linear-gradient(90deg,var(--gold),transparent)}
+.head.c h2::after{margin-inline:auto;width:120px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.head p{margin:0;color:var(--soft);font-size:clamp(19px,2.4vw,22px);max-width:36em;line-height:1.75}
+.q{border:1px solid var(--line);background:linear-gradient(180deg,#2a1e4b,#221840);border-radius:26px;padding:clamp(20px,3vw,34px);margin:0 0 22px;transition:border-color .3s, box-shadow .3s;box-shadow:0 14px 30px #0000003a}
+.q.done{border-color:#c9a24f;box-shadow:0 14px 30px #0000003a,inset 0 0 0 1px #ffd98a33}
 .q.miss{border-color:var(--rose);box-shadow:0 0 0 4px #ff8a7a40}
 .q legend{display:contents}
-.qt{display:flex;align-items:flex-start;gap:12px;font-family:"Gowun Batang",serif;font-size:clamp(23px,3.4vw,30px);font-weight:700;color:var(--ink);line-height:1.3}
-.qn{flex:none;display:grid;place-items:center;min-width:46px;height:46px;padding:0 6px;border-radius:14px;background:#ffffff14;color:var(--gold);font-size:22px}
-.qok{margin-left:auto;flex:none;font-size:17px;font-family:"Gowun Dodum",sans-serif;font-weight:400;color:var(--soft);padding-top:8px}
-.q.done .qok{color:var(--gold)}
-.qh{margin:6px 0 16px 58px;color:var(--soft);font-size:18px}
+.qt{display:flex;align-items:center;gap:14px;font-family:"Noto Sans KR",sans-serif;font-size:clamp(23px,3.4vw,30px);font-weight:900;color:#fff8e8;line-height:1.35;letter-spacing:-.02em}
+.qn{flex:none;display:grid;place-items:center;min-width:48px;height:48px;padding:0 6px;border-radius:50%;background:linear-gradient(#ffe8ad,#e9b44c);color:#3a2706;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:23px;box-shadow:0 3px 0 #8a5d14}
+.qok{margin-left:auto;flex:none;font-size:16px;font-weight:700;color:var(--soft);padding:6px 14px;border-radius:99px;background:#ffffff10;letter-spacing:0}
+.q.done .qok{color:#3a2706;background:var(--gold)}
+.qh{margin:8px 0 18px 62px;color:var(--soft);font-size:19px}
 .chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:12px}
-.chip{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:76px;padding:14px 16px 14px 50px;border-radius:18px;border:2px solid #4f4080;background:linear-gradient(#33275a,#2a2049);color:var(--ink);font:inherit;font-size:clamp(21px,2.6vw,23px);line-height:1.3;cursor:pointer;box-shadow:0 5px 0 #140d26;transition:transform .12s, box-shadow .12s, background .2s}
-.chip small{font-size:16px;color:var(--soft)}
+.chip{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;width:100%;min-height:76px;padding:14px 16px 14px 50px;border-radius:18px;border:2px solid #4f4080;background:linear-gradient(#33275a,#2a2049);color:var(--ink);font:inherit;font-weight:700;font-size:clamp(21px,2.6vw,24px);line-height:1.35;letter-spacing:-.01em;cursor:pointer;box-shadow:0 5px 0 #140d26;transition:transform .12s, box-shadow .12s, background .2s}
+.chip small{font-size:16.5px;font-weight:500;color:#d6cbec;letter-spacing:0}
+.chip:hover{border-color:#8f7bd0}
 .chip::before{content:"";position:absolute;left:16px;top:19px;width:22px;height:22px;border-radius:50%;border:2px solid #8a7bb8}
 .chip:active{transform:translateY(4px);box-shadow:0 1px 0 #140d26}
 .chip[aria-pressed=true]{background:linear-gradient(#fff0c6,#ffd98a);border-color:#fff3d0;color:#2b1d07;box-shadow:0 5px 0 #a87a26,0 0 22px #ffd98a66}
 .chip[aria-pressed=true] small{color:#5b4512}
 .chip[aria-pressed=true]::before{border-color:#7a5512;background:#7a5512 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10l3.5 3.5L15 7' stroke='%23fff' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
-.fld{display:grid;gap:8px;font-size:20px}
-.fld input,.ta{width:100%;font:inherit;font-size:21px;padding:14px 16px;border-radius:14px;border:2px solid #4f4080;background:#1a1330;color:var(--ink)}
+.fld{display:grid;gap:8px;font-size:20px;font-weight:700}
+.fld input,.ta{width:100%;font:inherit;font-weight:500;font-size:21px;padding:14px 16px;border-radius:14px;border:2px solid #4f4080;background:#1a1330;color:var(--ink)}
 .twin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .opt{color:var(--soft);font-size:16px}
-@media(max-width:600px){.qh{margin-left:0}.qok{display:none}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{padding:12px 10px 12px 40px;font-size:20px}.chip::before{left:12px;top:17px;width:20px;height:20px}}
+@media(max-width:600px){.qh{margin-left:0}.qok{display:none}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{padding:12px 10px 12px 40px;font-size:20px}.chip::before{left:12px;top:17px;width:20px;height:20px}.chip{padding-right:10px}.chip small{font-size:15.5px}}
+.chip{overflow-wrap:anywhere}
+
 </style>
 <main>
 <section class="band stage" id="step1">
@@ -146,7 +159,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 </section>
 
 <style>
-.btn{--c1:var(--rose);--c2:var(--rose2);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:16px 34px;border:0;border-radius:22px;background:linear-gradient(180deg,#fff6 0,#fff0 46%),linear-gradient(var(--c1),var(--c2));color:#2a0d08;font:700 clamp(22px,3vw,27px)/1.2 "Gowun Batang",serif;text-decoration:none;cursor:pointer;box-shadow:0 9px 0 #7e2a22,0 16px 26px #00000066,inset 0 2px 0 #ffffffa0;transition:transform .1s, box-shadow .1s, filter .2s;text-align:center}
+.btn{--c1:var(--rose);--c2:var(--rose2);position:relative;display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:72px;padding:16px 34px;border:0;border-radius:22px;background:linear-gradient(180deg,#fff6 0,#fff0 46%),linear-gradient(var(--c1),var(--c2));color:#2a0d08;font:700 clamp(22px,3vw,27px)/1.2 "Nanum Myeongjo",serif;text-decoration:none;cursor:pointer;box-shadow:0 9px 0 #7e2a22,0 16px 26px #00000066,inset 0 2px 0 #ffffffa0;transition:transform .1s, box-shadow .1s, filter .2s;text-align:center}
 .btn:hover{filter:brightness(1.07)}
 .btn:active{transform:translateY(7px);box-shadow:0 2px 0 #7e2a22,0 4px 10px #00000066,inset 0 2px 0 #ffffffa0}
 .btn.gold{--c1:#ffe7a8;--c2:#f1b947;box-shadow:0 9px 0 #8a5d14,0 16px 26px #00000066,inset 0 2px 0 #fffbe8}
@@ -157,7 +170,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 @keyframes lit{0%{box-shadow:0 2px 0 #7e2a22,0 0 0 0 #ffe39a,0 0 0 0 #fff}35%{box-shadow:0 9px 0 #7e2a22,0 0 34px 12px #ffe39acc,0 0 80px 30px #ff9d7a77}100%{box-shadow:0 9px 0 #7e2a22,0 0 0 0 #ffe39a00,0 0 0 0 #fff0}}
 .btn .ic{width:28px;height:28px;flex:none}
 .bar{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;align-items:center;margin:28px 0 8px}
-.msg{min-height:30px;text-align:center;font-size:20px;color:var(--gold);margin:12px 0 0}
+.msg{min-height:30px;text-align:center;font-size:21px;font-weight:700;color:var(--gold);margin:14px 0 0}
 .msg.warn{color:var(--rose)}
 .prog{display:flex;justify-content:center;gap:8px;margin-top:6px}
 .prog i{width:16px;height:16px;border-radius:50%;background:#4a3c75}
@@ -165,10 +178,11 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 .paper{position:relative;margin:30px auto 0;max-width:720px;background:var(--paper);color:var(--pink);border-radius:8px;padding:clamp(26px,5vw,52px);box-shadow:0 30px 60px #00000080,0 0 0 1px #e8dcc0 inset;background-image:repeating-linear-gradient(transparent 0 47px,#e5d6b3 47px 48px);background-position:0 30px}
 .paper::before{content:"";position:absolute;inset:12px;border:1px solid #d9c49088;border-radius:4px;pointer-events:none}
 .paper[hidden]{display:none}
-.plabel{font-size:17px;color:#8a6b2c;margin:0 0 6px;text-align:center}
-.poemta{display:block;width:100%;min-height:300px;resize:vertical;border:0;background:transparent;color:#2b2238;font:400 clamp(21px,3vw,25px)/48px "Gowun Batang",serif;padding:0;text-align:center;overflow:hidden}
+.plabel{font-size:17px;font-weight:700;color:#8a6b2c;margin:0 0 10px;text-align:center}
+.corner{position:absolute;width:42px;height:42px;color:#c9a24f}.corner.tl{top:8px;left:8px}.corner.tr{top:8px;right:8px;transform:scaleX(-1)}.corner.bl{bottom:8px;left:8px;transform:scaleY(-1)}.corner.br{bottom:8px;right:8px;transform:scale(-1)}
+.poemta{display:block;width:100%;min-height:300px;resize:vertical;border:0;background:transparent;color:#221a33;font:700 clamp(21px,3vw,25px)/48px "Nanum Myeongjo",serif;padding:0;text-align:center;overflow:hidden}
 .poemta:focus-visible{outline:2px dashed #c9a24f;outline-offset:6px}
-.ptip{text-align:center;color:#7a6a55;font-size:16px;margin:8px 0 0}
+.ptip{text-align:center;color:#6d5a3a;font-size:18px;font-weight:700;margin:8px 0 0}
 </style>
 <section class="band stage" style="padding-top:0">
   <div class="wrap">
@@ -178,6 +192,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
     <div class="prog" id="prog1" aria-hidden="true"></div>
     <p class="msg" id="msg1" role="status" aria-live="polite"></p>
     <div class="paper" id="paper1" hidden>
+      <svg class="corner tl" viewBox="0 0 42 42" aria-hidden="true"><path d="M2 40V12Q2 2 12 2h28M8 34V14q0-6 6-6h20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.5" fill="currentColor"/></svg><svg class="corner tr" viewBox="0 0 42 42" aria-hidden="true"><path d="M2 40V12Q2 2 12 2h28M8 34V14q0-6 6-6h20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.5" fill="currentColor"/></svg><svg class="corner bl" viewBox="0 0 42 42" aria-hidden="true"><path d="M2 40V12Q2 2 12 2h28M8 34V14q0-6 6-6h20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.5" fill="currentColor"/></svg><svg class="corner br" viewBox="0 0 42 42" aria-hidden="true"><path d="M2 40V12Q2 2 12 2h28M8 34V14q0-6 6-6h20" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="14" cy="14" r="2.5" fill="currentColor"/></svg>
       <p class="plabel">모두사랑 시인의 원고지 · 글자를 눌러서 직접 고칠 수도 있어요</p>
       <textarea class="poemta" id="poem" spellcheck="false" aria-label="내가 만든 시"></textarea>
       <div class="bar">
@@ -199,7 +214,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
     <fieldset class="q" id="q-paste">
       <legend><span class="qt"><span class="qn">✎</span>내 시 붙여넣기<span class="qok" id="pasteok">아직 비어 있어요</span></span></legend>
       <p class="qh">칸을 꾹 누르거나 오른쪽 클릭 → <b>붙여넣기</b>. 어려우면 아래 노란 버튼을 눌러도 돼요.</p>
-      <textarea class="ta" id="paste" rows="8" placeholder="여기에 1단계에서 만든 시를 붙여넣기 해 주세요" style="font-family:'Gowun Batang',serif;line-height:1.7"></textarea>
+      <textarea class="ta" id="paste" rows="8" placeholder="여기에 1단계에서 만든 시를 붙여넣기 해 주세요" style="font-family:'Nanum Myeongjo',serif;line-height:1.7"></textarea>
       <div class="bar" style="margin-top:16px;justify-content:flex-start">
         <button class="btn gold" id="bring" type="button" style="font-size:20px;min-height:60px;padding:12px 24px">1단계 시 바로 가져오기</button>
       </div>
@@ -213,13 +228,15 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 .prompt{max-width:860px;margin:24px auto 0;background:#120c22;border:1px solid #5a4890;border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 0 40px #ffd98a22}
 .prompt[hidden],.gem[hidden]{display:none}
 .prompt h3{font-size:clamp(24px,3.4vw,30px);color:var(--gold);margin-bottom:12px}
-.prompt pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;margin:0;font:19px/1.75 "Gowun Dodum",sans-serif;color:var(--ink);max-height:440px;overflow:auto;padding:16px;background:#1b1433;border-radius:14px}
+.prompt pre{white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;margin:0;font:500 19px/1.85 "Noto Sans KR",sans-serif;color:#f3ecdf;max-height:520px;overflow:auto;padding:20px;background:#1b1433;border-radius:16px;border:1px solid #3a2d63}
+.prompt pre .k{display:inline-block;margin-right:6px;padding:0 10px;border-radius:8px;background:#ffd98a22;color:var(--gold);font-weight:700}
+.prompt pre .pm{display:block;margin-top:6px;padding:14px 16px;border-left:4px solid var(--gold);background:#fbf5e60f;font-family:"Nanum Myeongjo",serif;font-weight:700;font-size:20px;color:#fff8e8}
 .gem{max-width:860px;margin:30px auto 0;text-align:center;padding:clamp(20px,3vw,32px);border-radius:24px;border:2px solid var(--gold);background:linear-gradient(#2a1f4c,#1d1538);animation:rise .6s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(18px)}}
 .gem h3{font-size:clamp(26px,3.8vw,34px);margin-bottom:6px}
 .gem ol{text-align:left;display:grid;gap:10px;margin:18px auto 24px;padding:0;list-style:none;max-width:560px;counter-reset:g}
-.gem li{counter-increment:g;display:flex;gap:12px;align-items:flex-start;font-size:20px}
-.gem li::before{content:counter(g);flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#2b1d07;font-family:"Gowun Batang",serif}
+.gem li{counter-increment:g;display:flex;gap:12px;align-items:center;font-size:20px;font-weight:500}
+.gem li::before{content:counter(g);flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#2b1d07;font-family:"Nanum Myeongjo",serif}
 .btn.gemb{--c1:#a9c8ff;--c2:#5c86e8;color:#0b1a3d;box-shadow:0 9px 0 #26408a,0 16px 26px #00000066,inset 0 2px 0 #fff;font-size:clamp(23px,3.2vw,29px)}
 .btn.gemb:active{box-shadow:0 2px 0 #26408a}
 .note{max-width:860px;margin:26px auto 0;color:var(--soft);font-size:17px;text-align:center}
@@ -228,7 +245,7 @@ footer b{color:var(--gold);font-weight:400}
 </style>
 <section class="band stage out" id="step3">
   <div class="wrap">
-    <div class="head" style="text-align:center;justify-items:center">
+    <div class="head c" style="text-align:center;justify-items:center">
       <span class="tag"><b>3</b>3단계 · 시화 프롬프트 완성</span>
       <h2>A4 시화 주문서가 완성돼요</h2>
       <p>2단계를 모두 고르면 내 시 글자가 담긴 시화 프롬프트가 아래에 저절로 나타나요. 노란 버튼 하나로 전부 복사돼요.</p>
@@ -261,6 +278,7 @@ footer b{color:var(--gold);font-weight:400}
 </main>
 <footer>대전 모두사랑장애인야간학교 AI 디지털교육 3차시 · 시화 만들기 실습 &nbsp;|&nbsp; <b>AI콘텐츠마케팅연구소 유쌤클래스</b> 김유성 강사</footer>
 
+<style>@media(max-width:600px){.paper{padding:30px 14px 22px;background-image:repeating-linear-gradient(transparent 0 41px,#e5d6b3 41px 42px)}.poemta{font-size:clamp(17px,4.7vw,21px);line-height:42px}.prompt{padding:16px 12px}.prompt pre{font-size:17.5px;padding:14px}.prompt pre .pm{font-size:18px;padding:12px}.corner{width:30px;height:30px}}</style>
 <script>
 {
 const $=s=>document.querySelector(s);
@@ -472,10 +490,13 @@ ${poem}`;
 [주의] 사람은 따뜻하고 존중받는 모습으로 자연스럽게 그리고, 손과 얼굴이 어색하지 않게 해 주세요.`;
   return p;
 }
+function pretty(t){const i=t.indexOf('\n[시]\n'),j=t.indexOf('\n\n[주의]');
+  let h=i>0&&j>i?esc(t.slice(0,i+1))+'<span class="k">[시]</span><span class="pm">'+esc(t.slice(i+5,j)).replace(/\n/g,'<br>')+'</span>'+esc(t.slice(j)):esc(t);
+  return h.replace(/\[([^\]\n]{1,10})\]/g,'<span class="k">[$1]</span>')}
 function getPoem(){let v=paste.value.trim();if(!v){v=poemTa.value.trim();if(v){paste.value=v;pasteState()}}return v}
 function showPrompt(auto){const v=getPoem();if(!v||missing(P2,S2).length)return false;
-  const t=buildPrompt(v),was=!$('#pbox').hidden,same=$('#ptext').textContent===t;
-  $('#ptext').textContent=t;$('#pbox').hidden=false;
+  const t=buildPrompt(v),was=!$('#pbox').hidden,same=$('#ptext').dataset.raw===t;
+  $('#ptext').dataset.raw=t;$('#ptext').innerHTML=pretty(t);$('#pbox').hidden=false;
   if(!same){$('#gem').hidden=true;$('#msgc2').textContent=''}
   const m=$('#msg2');m.className='msg';m.textContent='나의 시가 담긴 시화 프롬프트가 완성되었어요! 노란 버튼으로 한 번에 복사해요';
   if(auto&&!was)setTimeout(()=>$('#pbox').scrollIntoView({block:'start'}),250);
@@ -483,11 +504,9 @@ function showPrompt(auto){const v=getPoem();if(!v||missing(P2,S2).length)return 
 $('#make2').addEventListener('click',e=>{shine(e.currentTarget);const v=getPoem();const m=$('#msg2');
   if(!v){$('#q-paste').classList.add('miss');m.className='msg warn';m.textContent='먼저 1단계에서 만든 시를 붙여넣기 해 주세요.';$('#q-paste').scrollIntoView({block:'center'});return}
   if(missing(P2,S2).length)return warnMiss(P2,S2,'b',m);
-  $('#ptext').textContent=buildPrompt(v);$('#pbox').hidden=false;$('#gem').hidden=true;$('#msgc2').textContent='';
-  m.className='msg';m.textContent='시화 주문서가 완성되었어요! 노란 버튼으로 복사해요';
-  $('#pbox').scrollIntoView({block:'start'});
+  showPrompt(false);$('#pbox').scrollIntoView({block:'start'});
 });
-$('#copy2').addEventListener('click',async e=>{shine(e.currentTarget);const ok=await copy($('#ptext').textContent);
+$('#copy2').addEventListener('click',async e=>{shine(e.currentTarget);const ok=await copy($('#ptext').dataset.raw||$('#ptext').textContent);
   $('#msgc2').className=ok?'msg':'msg warn';
   $('#msgc2').textContent=ok?'복사되었어요! 아래 파란 버튼으로 제미나이를 열어요.':'복사가 막혔어요. 글자를 꾹 눌러 전체 선택 후 복사해 주세요.';
   const g=$('#gem');g.hidden=false;g.scrollIntoView({block:'center'});
