@@ -39,7 +39,23 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 .orn{display:block;margin:6px auto 2px;width:min(260px,70%);height:22px;color:var(--gold)}
 .shoot{animation:shoot 7s ease-in 2s infinite;opacity:0}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}12%{opacity:0;transform:translate(-260px,120px)}100%{opacity:0;transform:translate(-260px,120px)}}
-.scene{display:block;width:100%;height:auto;max-height:340px;margin-top:6px}
+.scene{display:block;width:100%;height:auto;max-height:400px;margin-top:6px}
+.fall{opacity:0;animation:fall 7s cubic-bezier(.4,0,.8,1) infinite}
+@keyframes fall{0%{opacity:0;transform:translate(0,0)}4%{opacity:1}22%{opacity:1}30%{opacity:0;transform:translate(-330px,150px)}100%{opacity:0;transform:translate(-330px,150px)}}
+.walk{animation:walk 9s ease-in-out infinite alternate}
+@keyframes walk{0%{transform:translateX(0)}45%{transform:translateX(36px)}55%{transform:translateX(36px)}100%{transform:translateX(0)}}
+.walk2{animation:walk2 10s ease-in-out infinite alternate}
+@keyframes walk2{0%{transform:translateX(0)}50%{transform:translateX(-34px)}100%{transform:translateX(-10px)}}
+.read{animation:read 3.2s ease-in-out infinite}
+@keyframes read{50%{transform:translateY(2.5px)}}
+.wave{animation:wave 4s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:translateX(0)}30%{transform:translateX(-8px)}60%{transform:translateX(6px)}}
+.flick{animation:flick 5s ease-in-out infinite}
+@keyframes flick{50%{opacity:.82}}
+.flick2{animation:flick2 11s steps(1) infinite}
+@keyframes flick2{0%,62%{opacity:1}63%,78%{opacity:.45}79%{opacity:1}}
+.come{animation:come 26s linear infinite}
+@keyframes come{0%{transform:translateX(130px);opacity:0}6%{opacity:1}78%{transform:translateX(520px);opacity:1}86%,100%{transform:translateX(560px);opacity:0}}
 .tw{animation:tw 3.2s ease-in-out infinite}
 @keyframes tw{50%{opacity:.25}}
 .win{animation:glowwin 4s ease-in-out infinite}
@@ -62,42 +78,138 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
       <a href="#step3"><b>3</b>제미나이로 그리기</a>
     </nav>
   </div>
-  <svg class="scene" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <svg class="scene" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
     <defs>
-      <radialGradient id="moon" cx=".4" cy=".4"><stop offset="0" stop-color="#fff7dc"/><stop offset="1" stop-color="#f2d48a"/></radialGradient>
-      <linearGradient id="bld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b2c63"/><stop offset="1" stop-color="#21183d"/></linearGradient>
-      <radialGradient id="halo"><stop offset="0" stop-color="#ffd98a" stop-opacity=".45"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
-      <g id="st"><path d="M0-7L2-2 7 0 2 2 0 7-2 2-7 0-2-2Z" fill="#ffe9b0"/></g>
+      <radialGradient id="moon" cx=".38" cy=".38"><stop offset="0" stop-color="#fffaf0"/><stop offset=".7" stop-color="#f7dfa0"/><stop offset="1" stop-color="#e8c06a"/></radialGradient>
+      <radialGradient id="halo"><stop offset="0" stop-color="#ffe3a0" stop-opacity=".5"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></radialGradient>
+      <linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a3a7c"/><stop offset="1" stop-color="#2b2050"/></linearGradient>
+      <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1f4c"/><stop offset="1" stop-color="#1c1436"/></linearGradient>
+      <linearGradient id="roofF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b55a8"/><stop offset="1" stop-color="#4b3a80"/></linearGradient>
+      <linearGradient id="roofS" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3d2f6b"/><stop offset="1" stop-color="#2a2050"/></linearGradient>
+      <linearGradient id="gable" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8670c4"/><stop offset="1" stop-color="#5a4793"/></linearGradient>
+      <radialGradient id="lamp" cx=".5" cy=".35" r=".8"><stop offset="0" stop-color="#fff1c4"/><stop offset=".55" stop-color="#ffd27a"/><stop offset="1" stop-color="#e9a94a"/></radialGradient>
+      <linearGradient id="sideWin" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8b65e"/><stop offset="1" stop-color="#b9833a"/></linearGradient>
+      <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd98a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></linearGradient>
+      <linearGradient id="tail" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".25" stop-color="#ffeec0" stop-opacity=".7"/><stop offset="1" stop-color="#ffe3a0" stop-opacity="0"/></linearGradient>
+      <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2050"/><stop offset="1" stop-color="#1a1332"/></linearGradient>
+      <linearGradient id="tree" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2f4a4a"/><stop offset=".55" stop-color="#1f3538"/><stop offset="1" stop-color="#152628"/></linearGradient>
+      <radialGradient id="glow"><stop offset="0" stop-color="#ffd98a" stop-opacity=".6"/><stop offset="1" stop-color="#ffd98a" stop-opacity="0"/></radialGradient>
+      <g id="st"><path d="M0-7L1.8-1.8 7 0 1.8 1.8 0 7-1.8 1.8-7 0-1.8-1.8Z" fill="#ffe9b0"/></g>
+      <g id="sm"><circle r="1.6" fill="#fff4d6"/></g>
+      <g id="pp"><circle cx="0" cy="-33" r="6.5"/><path d="M-9 0v-15q0-11 9-11t9 11v15z"/></g>
+      <g id="pk"><circle cx="0" cy="-22" r="6"/><path d="M-8 0v-8q0-8 8-8t8 8v8z"/><path d="M-14 0h28v-3h-28z" opacity=".7"/></g>
+      <g id="fs"><path d="M0 0L120 -54L122 -50Z" fill="url(#tail)"/><circle r="2.6" fill="#fff"/><circle r="7" fill="url(#glow)"/></g>
+      <clipPath id="c1"><rect x="412" y="222" width="58" height="48" rx="3"/></clipPath>
+      <clipPath id="c2"><rect x="500" y="222" width="58" height="48" rx="3"/></clipPath>
+      <clipPath id="c3"><rect x="642" y="222" width="58" height="48" rx="3"/></clipPath>
+      <clipPath id="c4"><rect x="730" y="222" width="58" height="48" rx="3"/></clipPath>
+      <clipPath id="c5"><rect x="412" y="290" width="58" height="48" rx="3"/></clipPath>
+      <clipPath id="c6"><rect x="500" y="290" width="58" height="48" rx="3"/></clipPath>
+      <clipPath id="c7"><rect x="642" y="290" width="58" height="48" rx="3"/></clipPath>
+      <clipPath id="c8"><rect x="730" y="290" width="58" height="48" rx="3"/></clipPath>
+      <clipPath id="cd"><path d="M574 368V322a26 26 0 0 1 52 0v46z"/></clipPath>
     </defs>
-    <circle cx="960" cy="70" r="90" fill="url(#halo)"/>
-    <circle cx="960" cy="70" r="38" fill="url(#moon)"/>
-    <circle cx="975" cy="62" r="34" fill="#2a1f4a" opacity=".55"/>
-    <g class="shoot"><path d="M1180 20 l-70 32" stroke="#fff3cf" stroke-width="2.5" stroke-linecap="round"/><circle cx="1180" cy="20" r="3" fill="#fff"/></g>
-    <g class="tw" style="animation-delay:.7s"><use href="#st" x="300" y="56"/><use href="#st" x="700" y="180"/><use href="#st" x="1050" y="60"/><use href="#st" x="40" y="90"/><use href="#st" x="470" y="120"/></g>
-    <g class="tw"><use href="#st" x="120" y="60"/><use href="#st" x="330" y="30"/><use href="#st" x="780" y="40"/><use href="#st" x="1110" y="120"/></g>
-    <g class="tw" style="animation-delay:1.4s"><use href="#st" x="220" y="130"/><use href="#st" x="560" y="24"/><use href="#st" x="860" y="140"/><use href="#st" x="60" y="170"/></g>
-    <path d="M140 210 C 320 120, 470 230, 620 150 S 880 110, 1060 170" fill="none" stroke="#ffd98a" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".8"/>
-    <path d="M0 300 Q 300 250 600 280 T 1200 270 V340 H0Z" fill="#241a42"/>
-    <ellipse cx="600" cy="322" rx="330" ry="14" fill="#0e0919" opacity=".6"/>
-    <rect x="370" y="170" width="460" height="150" rx="6" fill="url(#bld)"/>
-    <path d="M350 176 L600 98 L850 176Z" fill="#4a3878"/>
-    <path d="M600 98 L850 176 H820 L600 108Z" fill="#5c4890"/>
-    <rect x="575" y="120" width="50" height="40" rx="20" fill="#ffd98a" class="win"/>
-    <path d="M585 140 h30 M600 126 v28" stroke="#c99a3c" stroke-width="3"/>
-    <g fill="#ffd98a" class="win">
-      <rect x="400" y="196" width="60" height="44" rx="4"/><rect x="490" y="196" width="60" height="44" rx="4"/>
-      <rect x="650" y="196" width="60" height="44" rx="4"/><rect x="740" y="196" width="60" height="44" rx="4"/>
-      <rect x="400" y="258" width="60" height="44" rx="4"/><rect x="740" y="258" width="60" height="44" rx="4"/>
-    </g>
-    <g fill="#c88f3a" opacity=".55"><rect x="400" y="230" width="60" height="10"/><rect x="490" y="230" width="60" height="10"/><rect x="650" y="230" width="60" height="10"/><rect x="740" y="230" width="60" height="10"/></g>
-    <rect x="566" y="250" width="68" height="70" rx="34" fill="#ffcf73"/>
-    <path d="M566 320 L540 340 H660 L634 320Z" fill="#ffd98a" opacity=".25"/>
-    <rect x="490" y="258" width="60" height="44" rx="4" fill="#ffd98a" opacity=".85"/>
-    <rect x="650" y="258" width="60" height="44" rx="4" fill="#ffd98a" opacity=".85"/>
-    <g transform="translate(1040 210) rotate(-28)">
+
+    <!-- 하늘: 반짝이는 별 -->
+    <g class="tw"><use href="#st" x="120" y="60"/><use href="#st" x="330" y="34"/><use href="#st" x="780" y="44"/><use href="#st" x="1110" y="130"/><use href="#st" x="470" y="96"/></g>
+    <g class="tw" style="animation-delay:1.4s"><use href="#st" x="220" y="140"/><use href="#st" x="560" y="28"/><use href="#st" x="880" y="120"/><use href="#st" x="60" y="180"/><use href="#st" x="1030" y="40"/></g>
+    <g class="tw" style="animation-delay:.7s"><use href="#sm" x="180" y="30"/><use href="#sm" x="270" y="90"/><use href="#sm" x="400" y="150"/><use href="#sm" x="640" y="70"/><use href="#sm" x="700" y="20"/><use href="#sm" x="940" y="190"/><use href="#sm" x="1160" y="60"/><use href="#sm" x="20" y="110"/><use href="#sm" x="840" y="80"/><use href="#sm" x="1080" y="210"/><use href="#sm" x="350" y="200"/><use href="#sm" x="600" y="120"/></g>
+
+    <!-- 달 -->
+    <circle cx="960" cy="78" r="110" fill="url(#halo)"/>
+    <circle cx="960" cy="78" r="40" fill="url(#moon)"/>
+    <circle cx="977" cy="68" r="36" fill="#241a44" opacity=".62"/>
+
+    <!-- 떨어지는 별똥별 -->
+    <g transform="translate(1150 10)"><g class="fall" style="animation-delay:0s"><use href="#fs"/></g></g>
+    <g transform="translate(760 -10)"><g class="fall" style="animation-delay:2.6s;animation-duration:5.5s"><use href="#fs"/></g></g>
+    <g transform="translate(480 20)"><g class="fall" style="animation-delay:4.2s;animation-duration:7s"><use href="#fs"/></g></g>
+    <g transform="translate(1000 60) scale(.7)"><g class="fall" style="animation-delay:1.3s;animation-duration:6.4s"><use href="#fs"/></g></g>
+    <g transform="translate(300 -20) scale(.8)"><g class="fall" style="animation-delay:5.6s;animation-duration:8s"><use href="#fs"/></g></g>
+    <g transform="translate(1200 120) scale(.6)"><g class="fall" style="animation-delay:3.4s;animation-duration:6s"><use href="#fs"/></g></g>
+
+    <!-- 금빛 펜이 그리는 길 -->
+    <path d="M140 230 C 300 150, 430 250, 560 170" fill="none" stroke="#ffd98a" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round" opacity=".7"/>
+    <g transform="translate(1062 252) rotate(-26)">
       <path d="M0 0 C 18 -60, 60 -100, 96 -110 C 80 -70, 50 -20, 8 6Z" fill="#f6efe1"/>
-      <path d="M0 0 C 30 -40, 60 -75, 96 -110" stroke="#c9b9e6" stroke-width="2" fill="none"/>
+      <path d="M8 6 C 40 -16, 70 -60, 96 -110 C 86 -60, 52 -16, 8 6Z" fill="#cdbfe8"/>
+      <path d="M0 0 C 30 -40, 60 -75, 96 -110" stroke="#a996d6" stroke-width="1.6" fill="none"/>
       <path d="M0 0 l-8 22 l14-16Z" fill="#ffd98a"/>
+    </g>
+
+    <!-- 언덕 -->
+    <path d="M0 330 Q 220 280 470 310 T 1200 300 V400 H0Z" fill="url(#hill1)"/>
+    <path d="M0 360 Q 300 330 600 352 T 1200 345 V400 H0Z" fill="#1a1230"/>
+
+    <!-- 나무 -->
+    <g><rect x="296" y="300" width="8" height="44" fill="#1a1022"/><path d="M300 210 C 270 250, 262 300, 274 320 Q 300 332 326 320 C 338 300, 330 250, 300 210Z" fill="url(#tree)"/><path d="M300 210 C 290 240, 284 280, 288 318" stroke="#46706a" stroke-width="2" fill="none" opacity=".6"/></g>
+    <g><rect x="958" y="296" width="8" height="48" fill="#1a1022"/><path d="M962 196 C 928 240, 920 296, 934 318 Q 962 332 990 318 C 1004 296, 996 240, 962 196Z" fill="url(#tree)"/><path d="M962 196 C 950 232, 944 276, 948 316" stroke="#46706a" stroke-width="2" fill="none" opacity=".6"/></g>
+    <g><rect x="246" y="318" width="6" height="30" fill="#1a1022"/><path d="M249 262 C 228 290, 224 320, 232 334 Q 249 342 266 334 C 274 320, 270 290, 249 262Z" fill="url(#tree)" opacity=".85"/></g>
+
+    <!-- 가로등 -->
+    <g><circle cx="350" cy="262" r="40" fill="url(#glow)" class="flick"/><rect x="347" y="266" width="6" height="96" rx="2" fill="#2a2040"/><path d="M336 258h28l-4 10h-20z" fill="#3b2f5a"/><circle cx="350" cy="264" r="7" fill="#fff0bf"/></g>
+
+    <!-- 그림자 -->
+    <ellipse cx="640" cy="370" rx="330" ry="16" fill="#0b0716" opacity=".7"/>
+
+    <!-- 학교 옆면 (입체) -->
+    <path d="M820 200 L908 168 L908 336 L820 368Z" fill="url(#side)"/>
+    <g fill="url(#sideWin)" class="flick2"><path d="M838 222 L862 213 L862 249 L838 258Z"/><path d="M874 209 L894 202 L894 238 L874 245Z"/><path d="M838 286 L862 277 L862 313 L838 322Z"/><path d="M874 273 L894 266 L894 302 L874 309Z" opacity=".55"/></g>
+    <!-- 학교 앞면 -->
+    <rect x="380" y="200" width="440" height="168" fill="url(#front)"/>
+    <rect x="380" y="200" width="440" height="6" fill="#ffffff14"/>
+    <rect x="380" y="362" width="440" height="6" fill="#1a1230"/>
+    <!-- 지붕 -->
+    <path d="M360 204 L840 204 L790 130 L410 130Z" fill="url(#roofF)"/>
+    <path d="M840 204 L928 172 L872 104 L790 130Z" fill="url(#roofS)"/>
+    <path d="M360 204 L840 204" stroke="#9c88d8" stroke-width="3"/>
+    <path d="M410 130 L790 130 L872 104" stroke="#a08ce0" stroke-width="2" fill="none" opacity=".7"/>
+    <path d="M520 204 L600 98 L680 204Z" fill="url(#gable)"/>
+    <path d="M600 98 L680 204 L664 204 L600 116Z" fill="#00000026"/>
+    <circle cx="600" cy="160" r="24" fill="#2b2050"/>
+    <circle cx="600" cy="160" r="20" fill="url(#lamp)" class="flick"/>
+    <path d="M600 142 v36 M582 160 h36" stroke="#a8742e" stroke-width="3"/>
+
+    <!-- 창문 (빛 + 생활하는 사람들) -->
+    <g id="wins">
+      <g><rect x="406" y="216" width="70" height="60" rx="5" fill="#1e1638"/><rect x="412" y="222" width="58" height="48" rx="3" fill="url(#lamp)"/>
+        <g clip-path="url(#c1)" fill="#7a4a1c" opacity=".62"><g class="walk" style="animation-duration:9s"><use href="#pp" x="420" y="276"/></g></g></g>
+      <g><rect x="494" y="216" width="70" height="60" rx="5" fill="#1e1638"/><rect x="500" y="222" width="58" height="48" rx="3" fill="url(#lamp)"/>
+        <g clip-path="url(#c2)" fill="#7a4a1c" opacity=".62"><g class="read"><use href="#pk" x="530" y="272"/></g></g></g>
+      <g><rect x="636" y="216" width="70" height="60" rx="5" fill="#1e1638"/><rect x="642" y="222" width="58" height="48" rx="3" fill="url(#lamp)" class="flick"/>
+        <g clip-path="url(#c3)" fill="#7a4a1c" opacity=".62"><g class="walk" style="animation-duration:12s;animation-delay:-4s"><use href="#pp" x="650" y="276"/></g><g class="walk2" style="animation-duration:12s"><use href="#pp" x="694" y="278"/></g></g></g>
+      <g><rect x="724" y="216" width="70" height="60" rx="5" fill="#1e1638"/><rect x="730" y="222" width="58" height="48" rx="3" fill="url(#lamp)"/>
+        <g clip-path="url(#c4)" fill="#7a4a1c" opacity=".62"><g class="wave"><use href="#pp" x="760" y="278"/></g></g></g>
+      <g><rect x="406" y="284" width="70" height="60" rx="5" fill="#1e1638"/><rect x="412" y="290" width="58" height="48" rx="3" fill="url(#lamp)"/>
+        <g clip-path="url(#c5)" fill="#7a4a1c" opacity=".62"><g class="read" style="animation-delay:-1s"><use href="#pk" x="428" y="340"/></g><g class="read" style="animation-delay:-2.2s"><use href="#pk" x="456" y="340"/></g></g></g>
+      <g><rect x="494" y="284" width="70" height="60" rx="5" fill="#1e1638"/><rect x="500" y="290" width="58" height="48" rx="3" fill="url(#lamp)" class="flick2"/>
+        <g clip-path="url(#c6)" fill="#7a4a1c" opacity=".62"><g class="walk2" style="animation-duration:10s;animation-delay:-3s"><use href="#pp" x="546" y="346"/></g></g></g>
+      <g><rect x="636" y="284" width="70" height="60" rx="5" fill="#1e1638"/><rect x="642" y="290" width="58" height="48" rx="3" fill="url(#lamp)"/>
+        <g clip-path="url(#c7)" fill="#7a4a1c" opacity=".62"><g class="walk" style="animation-duration:8s;animation-delay:-2s"><use href="#pp" x="650" y="346"/></g></g></g>
+      <g><rect x="724" y="284" width="70" height="60" rx="5" fill="#1e1638"/><rect x="730" y="290" width="58" height="48" rx="3" fill="url(#lamp)"/>
+        <g clip-path="url(#c8)" fill="#7a4a1c" opacity=".62"><g class="read" style="animation-delay:-.6s"><use href="#pk" x="750" y="340"/></g><g class="wave" style="animation-delay:-1.5s"><use href="#pp" x="776" y="346"/></g></g></g>
+      <g stroke="#9c6a2a" stroke-width="2.4" opacity=".75">
+        <path d="M441 222v48M412 246h58M529 222v48M500 246h58M671 222v48M642 246h58M759 222v48M730 246h58"/>
+        <path d="M441 290v48M412 314h58M529 290v48M500 314h58M671 290v48M642 314h58M759 290v48M730 314h58"/>
+      </g>
+      <g fill="#5d4a8f"><rect x="402" y="274" width="78" height="5" rx="2"/><rect x="490" y="274" width="78" height="5" rx="2"/><rect x="632" y="274" width="78" height="5" rx="2"/><rect x="720" y="274" width="78" height="5" rx="2"/><rect x="402" y="342" width="78" height="5" rx="2"/><rect x="490" y="342" width="78" height="5" rx="2"/><rect x="632" y="342" width="78" height="5" rx="2"/><rect x="720" y="342" width="78" height="5" rx="2"/></g>
+    </g>
+
+    <!-- 현관 -->
+    <path d="M566 368V320a34 34 0 0 1 68 0v48z" fill="#1e1638"/>
+    <path d="M574 368V322a26 26 0 0 1 52 0v46z" fill="url(#lamp)"/>
+    <g clip-path="url(#cd)" fill="#7a4a1c" opacity=".6"><g class="walk" style="animation-duration:14s;animation-delay:-6s"><use href="#pp" x="582" y="372"/></g></g>
+    <path d="M600 296v72" stroke="#a8742e" stroke-width="2" opacity=".6"/>
+    <path d="M566 368 L520 400 H680 L634 368Z" fill="url(#spill)"/>
+    <rect x="556" y="366" width="88" height="6" rx="2" fill="#4b3a80"/>
+    <rect x="546" y="372" width="108" height="6" rx="2" fill="#3a2d66"/>
+
+    <!-- 학교로 함께 오는 두 사람 (휠체어 친구와 함께) -->
+    <g class="come" fill="#0f0a1d">
+      <g transform="translate(0 384)">
+        <use href="#pp" x="0" y="0"/>
+        <g transform="translate(30 0)"><circle cx="0" cy="-10" r="10" fill="none" stroke="#0f0a1d" stroke-width="3"/><circle cx="14" cy="-4" r="4"/><path d="M-6 -22h16v4h-12v8h-4z"/><path d="M-6 -40v18" stroke="#0f0a1d" stroke-width="3"/><circle cx="4" cy="-40" r="6"/><path d="M-2 -32h12v12h-12z"/><path d="M8 -22h10v4h-10z"/></g>
+      </g>
     </g>
   </svg>
 </header>
@@ -151,7 +263,8 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 .sp{margin:0 0 16px;padding:14px 16px;border-radius:14px;background:var(--paper);color:#2a2238;font:700 16px/1.65 "Nanum Myeongjo",serif;max-height:210px;overflow:auto;white-space:pre-line;text-align:center}
 .qh{margin-left:62px}}
 @media(min-width:601px) and (max-width:1099px){.chips{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1400px){.scene{max-height:400px}}
+@media(min-width:1400px){.scene{max-height:440px}}
+@media(max-width:700px){.scene{height:210px;max-height:none}}
 @media(max-width:600px){.qh{margin-left:0}.qok{display:none}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{padding:12px 10px 12px 40px;font-size:20px}.chip::before{left:12px;top:17px;width:20px;height:20px}.chip{padding-right:10px}.chip small{font-size:15.5px}}
 .chip{overflow-wrap:anywhere}
 
