@@ -42,6 +42,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 .steps{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px}
 .steps a{flex:1 1 200px;max-width:300px;display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:18px;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:19px}
 .steps b{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gold);color:#2b1d07;font-family:"Gowun Batang",serif;font-size:20px;flex:none}
+@media(max-width:600px){.steps{flex-wrap:nowrap;gap:6px}.steps a{flex:1 1 0;flex-direction:column;gap:4px;padding:10px 4px;font-size:15px;text-align:center;border-radius:14px}.steps b{width:32px;height:32px;font-size:17px}}
 </style>
 <header class="band hero">
   <div class="wrap">
@@ -121,6 +122,7 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
 .fld input,.ta{width:100%;font:inherit;font-size:21px;padding:14px 16px;border-radius:14px;border:2px solid #4f4080;background:#1a1330;color:var(--ink)}
 .twin{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .opt{color:var(--soft);font-size:16px}
+@media(max-width:600px){.qh{margin-left:0}.qok{display:none}.chips{grid-template-columns:repeat(2,minmax(0,1fr))}.chip{padding:12px 10px 12px 40px;font-size:20px}.chip::before{left:12px;top:17px;width:20px;height:20px}}
 </style>
 <main>
 <section class="band stage" id="step1">
@@ -132,12 +134,13 @@ html{scroll-padding-top:20px;scroll-behavior:smooth}
     </div>
     <div id="p1"></div>
     <fieldset class="q" id="q-name">
-      <legend><span class="qt"><span class="qn">✎</span>시의 제목과 시인 이름 <span class="qok opt">쓰지 않아도 괜찮아요</span></span></legend>
+      <legend><span class="qt"><span class="qn">✎</span>제목 · 이름 · 나만의 한 줄 <span class="qok opt">쓰지 않아도 괜찮아요</span></span></legend>
       <p class="qh">비워 두면 멋진 제목을 대신 지어 드려요.</p>
       <div class="twin">
         <label class="fld">시 제목<input id="title" maxlength="30" placeholder="예) 밤에 피는 꽃" autocomplete="off"></label>
         <label class="fld">시인 이름<input id="poet" maxlength="20" placeholder="예) 김모두" autocomplete="off"></label>
       </div>
+      <label class="fld" style="margin-top:16px">나만의 한 줄 (내 말로 직접 쓰기)<input id="myline" maxlength="40" placeholder="예) 우리 반 친구들이 제일 좋아요" autocomplete="off"></label>
     </fieldset>
   </div>
 </section>
@@ -250,6 +253,8 @@ footer b{color:var(--gold);font-weight:400}
       </ol>
       <a class="btn gemb" id="gemb" href="https://gemini.google.com/app" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24"><path d="M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z" fill="currentColor"/></svg>구글 제미나이 열기</a>
     </div>
+    <div class="bar" style="margin-top:34px"><button class="btn sub" id="reset" type="button">다음 친구를 위해 처음부터 다시 하기</button></div>
+    <div class="gem" id="rsure" hidden style="max-width:560px;border-color:var(--rose)"><h3 style="font-size:26px">정말 처음부터 할까요?</h3><p style="color:var(--soft);font-size:19px;margin:6px 0 18px">만든 시와 고른 것이 모두 지워져요. 필요한 시는 먼저 복사해 두세요.</p><div class="bar" style="margin:0"><button class="btn" id="rsyes" type="button">네, 지울게요</button><button class="btn sub" id="rsno" type="button">아니요</button></div></div>
     <p class="note">한글 글씨가 조금 틀리게 나오면 제미나이에게 “시 글자를 정확하게 고쳐 줘”라고 말해 보세요. 글자를 고치기 어려우면 그림만 감상해도 훌륭한 작품이에요.</p>
   </div>
 </section>
@@ -408,6 +413,8 @@ function buildPoem(){
     const s2=[W[0],T[1],W[1]||M[1],M[0]];
     st=[[sc.l[0],sc.l[1],T[0],W[2]||T[3]],s2,[T[2],W[1]?M[1]:'별빛 같은 마음을 오늘 여기에 적어 둡니다','오늘 밤 나는 한 편의 시가 됩니다',en.l]];
   }
+  const my=$('#myline').value.trim();
+  if(my){const last=st[st.length-1];last.splice(last.length-1,0,my)}
   const ti=$('#title').value.trim()||pick(th.t);
   const po=$('#poet').value.trim();
   return `${ti}\n\n${st.map(s=>s.join('\n')).join('\n\n')}\n\n${po?'— 시인 '+po:'— 모두사랑 시인'}`;
@@ -444,7 +451,7 @@ function buildPrompt(poem){
   const lines=poem.split('\n');const title=lines[0].trim();
   const deco=S2.deco.map(i=>P2[4].opts[i].p).join(', ');
   const place=two('place').p;
-  let p=`A4 용지 세로 비율(210×297mm, 가로:세로 = 1:1.414)의 세로형 시화 작품 이미지를 만들어 주세요.
+  let p=`A4 용지 세로 비율(210×297mm, 가로:세로 = 1:1.414)의 세로형 시화 작품 이미지를 만들어 주세요. 비율을 고를 수 있다면 A4에 가장 가까운 세로 2:3 비율로 만들어 주세요.
 
 [그림 스타일] ${two('style').p}
 [배경 장면] ${two('bg').p}
@@ -486,6 +493,20 @@ $('#copy2').addEventListener('click',async e=>{shine(e.currentTarget);const ok=a
   const g=$('#gem');g.hidden=false;g.scrollIntoView({block:'center'});
 });
 $('#gemb').addEventListener('click',e=>shine(e.currentTarget));
+$('#reset').addEventListener('click',e=>{shine(e.currentTarget);$('#rsure').hidden=false;$('#rsure').scrollIntoView({block:'center'})});
+$('#rsno').addEventListener('click',()=>{$('#rsure').hidden=true});
+$('#rsyes').addEventListener('click',()=>{
+  [[P1,S1],[P2,S2]].forEach(([L,S])=>L.forEach(c=>S[c.id]=[]));
+  document.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));
+  document.querySelectorAll('.q').forEach(x=>x.classList.remove('done','miss'));
+  [...P1.map(c=>['a',c]),...P2.map(c=>['b',c])].forEach(([pre,c])=>$(`#${pre}-ok-${c.id}`).textContent=c.multi?'여러 개 고르기':'하나 고르기');
+  ['#title','#poet','#myline'].forEach(i=>$(i).value='');poemTa.value='';paste.value='';pasteState();
+  try{localStorage.removeItem('mds-poem')}catch(_){}
+  ['#paper1','#pbox','#gem','#rsure'].forEach(i=>$(i).hidden=true);
+  ['#msg1','#msg2','#msgc1','#msgc2'].forEach(i=>{$(i).textContent='';$(i).className=i.includes('c1')?'ptip':'msg'});
+  dots($('#prog1'),P1,S1);dots($('#prog2'),P2,S2);
+  scrollTo({top:0});
+});
 }
 </script>
 </body>
